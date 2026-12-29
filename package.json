@@ -1,29 +1,30 @@
 {
-  "name": "1testosterone",
-  "version": "0.1.0",
+  "name": "one-testosterone",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node scripts/audit.mjs",
+    "verify": "npm run check && npm run build && npm test"
   },
   "dependencies": {
-    "@vercel/analytics": "^2.0.1",
-    "next": "^15.1.6",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "@astrojs/rss": "4.0.19",
+    "@astrojs/sitemap": "3.7.6",
+    "@fontsource/ibm-plex-mono": "5.2.7",
+    "@fontsource/source-serif-4": "5.3.1",
+    "@vercel/analytics": "2.0.1",
+    "astro": "7.4.13"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^22.10.5",
-    "@types/react": "^19.0.6",
-    "@types/react-dom": "^19.0.3",
-    "autoprefixer": "^10.7.1",
-    "eslint": "^9.18.0",
-    "eslint-config-next": "^15.1.6",
-    "postcss": "^8.5.35",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^5.7.2"
+    "@astrojs/check": "0.9.12",
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1",
+    "typescript": "6.0.3"
   }
 }

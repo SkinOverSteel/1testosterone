@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Plate from '../components/Plate.astro';
+import { publication, number, path } from '../lib/publication';
+const { chapters, sources } = await publication();
+---
+<Base title="Testosterone, from molecule to medicine" description="An independent guide to testosterone chemistry, physiology, esterification, pharmaceutical delivery and the evidence behind bioidentical hormone claims.">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <p class="tag">Independent scientific publication</p>
+      <h1 id="title">One molecule.<br/><span>Many formulations.</span></h1>
+      <p class="thesis">Identity is chemistry. Delivery is pharmacology.<br/> Equivalence requires evidence.</p>
+      <div class="actions"><a class="button" href={path(chapters[0].id)}>Start reading <span aria-hidden="true">→</span></a>
+        <a class="under" href="#chapters">Chapter index <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <Plate />
+  </section>
+  <section id="chapters">
+    <div class="section-head"><h2>Chapters</h2><a href="/evidence/">{sources.length} sources <span aria-hidden="true">↗</span></a></div>
+    <ol class="chapters">
+      {chapters.map(({id,data})=><li><a href={path(id)}>
+        <span class="mono">{number(data.order)}</span>
+        <h3>{data.title}</h3>
+        <p>{data.question}</p>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a></li>)}
+    </ol>
+  </section>
+</Base>

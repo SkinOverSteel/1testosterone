@@ -1,0 +1,34 @@
+---
+// Orthographic teaching model. Coordinates are illustrative, not crystallographic.
+// Numbering follows the steroid carbons (1–19), then O3, O17 and the 28 hydrogens.
+import { atoms, bonds } from '../structure.json';
+const points = atoms.map(([x,y,z],i) => {
+  const element = i < 19 ? 'C' : i < 21 ? 'O' : 'H';
+  const v = y - 1.4;
+  return { x: 270 + 43*(x*.98+v*.20), y: 151 - 43*(v*.78-x*.16+z*.58),
+    z: .8*z - .58*(v*.98-x*.20), element, r: element === 'H' ? 11 : 21 };
+});
+const shapes = [
+  ...points.map(p => ({ kind:'atom' as const, z:p.z, p })),
+  ...bonds.flatMap(([i,j,n]) => {
+    const a = points[i-1], b = points[j-1];
+    const angle = Math.atan2(b.y-a.y, b.x-a.x);
+    return (n === 2 ? [-5,5] : [0]).map(offset => ({
+      kind:'bond' as const, z:Math.min(a.z,b.z)-.001,
+      x:a.x - offset*Math.sin(angle), y:a.y + offset*Math.cos(angle),
+      angle: angle*180/Math.PI, length:Math.hypot(b.x-a.x,b.y-a.y), width:n===2 ? 6 : 10,
+    }));
+  }),
+].sort((a,b)=>a.z-b.z);
+---
+<svg class="projection" viewBox="0 0 540 330" role="img" aria-label="Illustrative ball and stick projection of testosterone. Carbon is graphite, oxygen is green and hydrogen is white. Geometry is approximate.">
+  <defs>
+    {Object.entries({ C:['#84888a','#35383b','#181818'], O:['#c1ddc9','#52695d','#223c30'], H:['#fff','#eeede9','#aeafa9'] }).map(([id,colors]) =>
+      <radialGradient id={id} cx="32%" cy="26%" r="77%">
+        {colors.map((color,i)=><stop offset={[0,.54,1][i]} stop-color={color}/>)}
+      </radialGradient>)}
+  </defs>
+  {shapes.map(s => s.kind === 'atom'
+    ? <circle cx={s.p.x} cy={s.p.y} r={s.p.r} fill={`url(#${s.p.element})`} stroke="#747a80" stroke-width=".7"/>
+    : <path transform={`translate(${s.x},${s.y}) rotate(${s.angle})`} stroke="#858885" stroke-width={s.width} d={`M0 0h${s.length}`}/>)}
+</svg>

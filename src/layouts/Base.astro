@@ -1,0 +1,89 @@
+---
+import '@fontsource/source-serif-4/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '../styles/site.css';
+import Analytics from '@vercel/analytics/astro';
+import Mark from '../components/Mark.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  published?: string;
+  references?: string[];
+  missing?: boolean;
+}
+const { title, description, published, references, missing } = Astro.props;
+const trackPage = import.meta.env.PROD && process.env.VERCEL_ENV === 'production' && !missing;
+const current = Astro.url.pathname;
+const canonical = new URL(current, Astro.site).href;
+const links = [['Chapters','/#chapters'],['Evidence','/evidence/'],['About','/about/']];
+const publisher = { '@type': 'Organization', name: 'One Testosterone', url: Astro.site?.href };
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': published ? 'Article' : current === '/' ? 'WebSite' : current === '/evidence/' ? 'CollectionPage' : 'AboutPage',
+  name: current === '/' ? publisher.name : title, url: canonical, description, publisher, inLanguage: 'en',
+  ...(published && { headline: title, author: publisher, datePublished: published, citation: references }),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · One Testosterone</title>
+    <meta name="description" content={description} />
+    {missing ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="One Testosterone" />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    {!missing && <meta property="og:url" content={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" href="/fonts/Archivo.woff2" type="font/woff2" crossorigin />
+    <link rel="alternate" type="application/rss+xml" title="One Testosterone" href="/rss.xml" />
+    {!missing && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<','\\u003c')} />}
+    <script is:inline>
+      try {
+        const choice = localStorage.getItem('one-theme');
+        if (choice === 'dark' || choice === 'light') document.documentElement.dataset.theme = choice;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap mast" id="top">
+      <a class="brand" aria-label="One Testosterone home" href="/"><Mark />One Testosterone</a>
+      <nav aria-label="Main">
+        {links.map(([name, href]) => <a href={href} aria-current={current === href ? 'page' : undefined}>{name}</a>)}
+      </nav>
+      <button hidden id="theme" aria-label="Dark theme" aria-pressed="false">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+        </svg>
+      </button>
+    </header>
+    <main class="wrap" id="main" tabindex="-1"><slot /></main>
+    <footer class="wrap">
+      <div><a class="brand" href="/"><Mark />1 / Testosterone</a><p>The molecule does not know the marketing.</p></div>
+      <nav aria-label="Publication"><a href="/about/#standards">Standards</a><a href="/about/#corrections">Corrections</a><a href="/rss.xml">RSS ↗</a></nav>
+    </footer>
+    <script is:inline>
+      const button = document.getElementById('theme');
+      const root = document.documentElement;
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      function sync() {
+        button.setAttribute('aria-pressed', String((root.dataset.theme || (system.matches ? 'dark' : 'light')) === 'dark'));
+      }
+      sync();
+      button.hidden = false;
+      system.addEventListener('change', sync);
+      button.onclick = () => {
+        root.dataset.theme = button.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+        sync();
+        try { localStorage.setItem('one-theme', root.dataset.theme); } catch {}
+      };
+    </script>
+    {trackPage && <Analytics />}
+  </body>
+</html>

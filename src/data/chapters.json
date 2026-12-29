@@ -1,0 +1,232 @@
+[
+  {
+    "id": "molecular-identity",
+    "order": 1,
+    "title": "Molecular identity",
+    "question": "What makes a molecule testosterone?",
+    "summary": "The formula tells us how many atoms there are. Their arrangement tells us which hormone we have.",
+    "published": "2026-12-29",
+    "sections": [
+      {
+        "heading": "Reading the four rings",
+        "text": "Testosterone has 19 carbon atoms, 28 hydrogens and two oxygens. Chemists write that tally as C₁₉H₂₈O₂. In a skeletal drawing, each unmarked corner or line end stands for a carbon. The hydrogens attached to those carbons are implicit.",
+        "refs": [
+          "identity"
+        ]
+      },
+      {
+        "heading": "Two oxygens, two different jobs",
+        "text": "Start at the left of the drawing. Carbon 3 shares a double bond with oxygen, forming a ketone. A second double bond joins carbons 4 and 5 in the first ring. At the opposite end, carbon 17 bears a hydroxyl group (–OH). Its orientation on the β face of the steroid is part of the molecule’s identity.",
+        "refs": [
+          "identity"
+        ]
+      },
+      {
+        "heading": "What the body and the bottle share",
+        "text": "Human tissues produce testosterone. The active ingredient of the gel in our source record is also unesterified testosterone. The same chemical structure has the same identity wherever it came from. The gel also contains a vehicle that helps deliver the hormone through skin.",
+        "refs": [
+          "identity",
+          "gel"
+        ]
+      },
+      {
+        "heading": "What the structure leaves open",
+        "text": "A drawing cannot tell us when blood concentrations will peak or how long they will stay elevated. For those questions we need a specified formulation and measurements over time.",
+        "refs": [
+          "study"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "physiology",
+    "order": 2,
+    "title": "Endogenous physiology",
+    "question": "How does the body regulate testosterone?",
+    "summary": "Testosterone production responds to signals that also change in response to the hormone itself.",
+    "published": "2026-12-29",
+    "sections": [
+      {
+        "heading": "From the brain to the testis",
+        "text": "In adult men, the hypothalamus releases gonadotropin-releasing hormone. The pituitary responds by releasing luteinizing hormone (LH), which stimulates Leydig cells in the testes to make testosterone. Testosterone in turn helps restrain the signals driving production.",
+        "refs": [
+          "feedback"
+        ]
+      },
+      {
+        "heading": "From cholesterol to testosterone",
+        "text": "Leydig cells use cholesterol as starting material. A series of enzymes changes its structure. In the final step of one major pathway, 17β-hydroxysteroid dehydrogenase converts androstenedione to testosterone by reducing the ketone at carbon 17 to an alcohol.",
+        "refs": [
+          "leydig"
+        ]
+      },
+      {
+        "heading": "What a blood sample captures",
+        "text": "Production varies through the day. Tissues can also convert testosterone into other hormones, including dihydrotestosterone through 5α-reductase and estradiol through aromatase. A single blood measurement gives a concentration at one time, without mapping each of those pathways.",
+        "refs": [
+          "leydig",
+          "feedback"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "esterification",
+    "order": 3,
+    "title": "Esterification",
+    "question": "What changes at carbon 17?",
+    "summary": "A chemical change at one end of testosterone makes a new compound that can release the parent hormone.",
+    "published": "2026-12-29",
+    "sections": [
+      {
+        "heading": "The attachment point",
+        "text": "In unesterified testosterone, the oxygen at carbon 17 carries hydrogen. In a testosterone ester, that same oxygen connects to a carbonyl carbon in an added acid-derived group. The steroid rings remain intact.",
+        "refs": [
+          "identity",
+          "cypionate"
+        ]
+      },
+      {
+        "heading": "A difference you can count",
+        "text": "Testosterone has the formula C₁₉H₂₈O₂. Testosterone cypionate has C₂₇H₄₀O₃, while testosterone undecanoate has C₃₀H₄₈O₃. Each ester includes additional atoms, so the mass of an ester includes more than the testosterone portion.",
+        "refs": [
+          "identity",
+          "cypionate",
+          "undecanoate"
+        ]
+      },
+      {
+        "heading": "How the hormone returns",
+        "text": "The prescribing information for an injectable undecanoate product describes two events. The ester leaves the oil phase, then tissue enzymes called esterases cleave the ester bond by hydrolysis. That reaction releases testosterone. This conversion is why the ester is called a prodrug.",
+        "refs": [
+          "undecanoate"
+        ]
+      },
+      {
+        "heading": "Where the comparison ends",
+        "text": "Molecular mass alone cannot establish how much hormone reaches the circulation or when. Those questions depend on the drug product and how it delivers its contents.",
+        "refs": [
+          "equivalence",
+          "depot"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "delivery",
+    "order": 4,
+    "title": "Delivery and exposure",
+    "question": "How does formulation shape exposure?",
+    "summary": "A skin reservoir and an oil depot can both sustain delivery. They do so through different mechanisms.",
+    "published": "2026-12-29",
+    "sections": [
+      {
+        "heading": "A reservoir in the skin",
+        "text": "In the gel described here, testosterone is already present as the free alcohol. After the vehicle dries, the skin holds some of the hormone and gradually releases it into circulation.",
+        "refs": [
+          "gel"
+        ]
+      },
+      {
+        "heading": "A reservoir in oil",
+        "text": "The label for an intramuscular cypionate formulation describes slow absorption of the ester from oil. For injectable undecanoate, the label also describes how tissue enzymes release testosterone from the ester. Neither label provides a direct comparison with the gel.",
+        "refs": [
+          "depot",
+          "undecanoate"
+        ]
+      },
+      {
+        "heading": "An actual comparison",
+        "text": "In 2000, Swerdloff and colleagues reported a study of 227 men with hypogonadism. They compared two gel regimens and a patch. After 180 days, the average concentration of testosterone over a 24-hour sampling period was highest in the higher-dose gel group.",
+        "refs": [
+          "study"
+        ]
+      },
+      {
+        "heading": "What that study can tell us",
+        "text": "Both the delivery system and the amount administered varied across groups. We cannot attribute the entire difference to the route, generalize it to every product, or read a higher concentration as proof of greater clinical benefit.",
+        "refs": [
+          "study"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bioidentical",
+    "order": 5,
+    "title": "The bioidentical question",
+    "question": "What does “bioidentical” establish?",
+    "summary": "The word can describe a chemical structure. Claims about quality, safety and benefit each require their own evidence.",
+    "published": "2026-12-29",
+    "sections": [
+      {
+        "heading": "Which molecule?",
+        "text": "When used precisely, “bioidentical” describes a hormone whose chemical structure matches the hormone made in the body. For an ester product it matters whether a claim refers to the ingredient in the container or to the testosterone released after hydrolysis.",
+        "refs": [
+          "report",
+          "undecanoate"
+        ]
+      },
+      {
+        "heading": "Who prepared it?",
+        "text": "Compounding describes how a medicine was prepared. In the United States, a patient may need a compounded product when an approved preparation contains an ingredient they cannot tolerate. FDA does not approve compounded drugs or verify their safety, effectiveness and quality before marketing.",
+        "refs": [
+          "compounding"
+        ]
+      },
+      {
+        "heading": "Which comparison?",
+        "text": "Bioequivalence has a narrower meaning. FDA looks at whether there is a significant difference in the rate and extent of availability under comparable study conditions at the same molar dose. An ingredient name cannot answer that question.",
+        "refs": [
+          "equivalence"
+        ]
+      },
+      {
+        "heading": "What outcomes were measured?",
+        "text": "The National Academies’ 2020 review found limited rigorous evidence for the safety and effectiveness of compounded bioidentical hormone therapy. That gap leaves claims of superiority unproven. To assess an individual claim, look for the exact products, the population studied and the outcome measured.",
+        "refs": [
+          "report"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clinical-history",
+    "order": 6,
+    "title": "Clinical history",
+    "question": "How did an extract become a medicine?",
+    "summary": "In 1935 the challenge of identifying testosterone gave way to a second problem. How could a medicine deliver it?",
+    "published": "2026-12-29",
+    "sections": [
+      {
+        "heading": "February 1935",
+        "text": "A short report in Nature questioned an assumption about hormone extracts from urine and testes. Both showed biological activity, but researchers had yet to prove that the substances responsible were identical.",
+        "refs": [
+          "extract"
+        ]
+      },
+      {
+        "heading": "Isolation and synthesis",
+        "text": "Later in 1935, Ernst Laqueur’s group isolated testosterone in Amsterdam. Teams led by Adolf Butenandt and Leopold Ruzicka reported chemical syntheses that same year. Researchers could now investigate a defined compound.",
+        "refs": [
+          "discovery"
+        ]
+      },
+      {
+        "heading": "A delivery problem",
+        "text": "The liver extensively metabolizes swallowed unmodified testosterone. Researchers explored other routes and chemical modifications, including esters. The history of hormone replacement became a history of controlling exposure.",
+        "refs": [
+          "discovery",
+          "depot"
+        ]
+      },
+      {
+        "heading": "By 2000",
+        "text": "A clinical study could compare a gel with a patch using measured blood concentrations. The question had shifted from identifying an active substance to tracing how much of it appeared over time.",
+        "refs": [
+          "study"
+        ]
+      }
+    ]
+  }
+]

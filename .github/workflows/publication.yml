@@ -1,0 +1,23 @@
+name: Publication checks
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run verify
+        env:
+          VERCEL_ENV: production
+      - name: Verify preview isolation
+        run: npm run build && npm test
+        env:
+          VERCEL_ENV: preview

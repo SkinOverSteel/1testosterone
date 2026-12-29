@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Skeleton from '../components/Skeleton.astro';
+---
+<Base title="About the publication" description="The editorial principles, scope, sourcing practices and corrections history of One Testosterone.">
+  <div class="intro"><p class="tag">About</p><h1>One Testosterone</h1>
+    <p class="lead">The molecule does not know the marketing.</p>
+  </div>
+  <div class="columns">
+    <div class="seal" aria-hidden="true"><Skeleton compact /><span>1 / Testosterone</span></div>
+    <div class="prose">
+      <section><h2>Why one?</h2>
+        <p>The numeral stands for the chemical identity of testosterone. Our starting question is simple. When two products share a hormone, what else do they share? Answering it takes chemistry, physiology and evidence from people.</p>
+        <p>We examine hormone replacement therapy, pharmaceutical manufacturing and compounding on the merits of each claim. We sell no products, accept no affiliate payments and make no clinic referrals. This publication provides education, without individual treatment advice.</p>
+      </section>
+      <section id="standards"><h2>Editorial standards</h2>
+        <p>We use chemical records to identify compounds, prescribing information to describe specific products and human studies to examine outcomes. Reviews supply context. The <a href="/evidence/">evidence registry</a> records the scope and last check of each source.</p>
+        <p>We distinguish a proposed mechanism from an observed effect. When a study compares specific formulations, we identify those limits before drawing a conclusion.</p>
+      </section>
+      <section id="corrections"><h2>Corrections</h2>
+        <p>We record substantive changes here with the date, affected chapter, reason and supporting source. No substantive corrections have been recorded.</p>
+        <p><a href="https://github.com/SkinOverSteel/1testosterone/issues/new">Report a factual error on GitHub ↗</a>. Include the page, passage and a supporting reference. Please keep personal health information out of public reports.</p>
+      </section>
+      <aside><details><summary>A historical note on the name</summary>
+        <p>In 2006, <a href="https://pubmed.ncbi.nlm.nih.gov/16621347/">Friedel and colleagues</a> examined 1-testosterone, previously sold as a prohormone. Also called <a href="https://www.sciencedirect.com/science/article/abs/pii/S0022286021015684">dihydroboldenone (DHB)</a>, it has a <a href="https://pubchem.ncbi.nlm.nih.gov/compound/1-Testosterone">C1–C2 double bond</a> where <a href="/evidence/#identity">testosterone</a> has C4–C5. They are distinct androgens.</p>
+      </details></aside>
+    </div>
+  </div>
+</Base>
