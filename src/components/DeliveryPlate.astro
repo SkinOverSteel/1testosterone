@@ -1,0 +1,73 @@
+---
+interface Props { site: 'gel' | 'undecanoate' | 'oral-tu' }
+const { site } = Astro.props;
+const plates = {
+  gel: {
+    alt: 'Testosterone passes from gel on the surface into the skin reservoir and then into blood vessels.',
+    labels: [['Gel',180,51],['Skin',205,117],['Blood',218,224]],
+  },
+  undecanoate: {
+    alt: 'Testosterone undecanoate leaves a depot of oil among muscle fibers. Tissue enzymes release testosterone.',
+    labels: [['Muscle',213,44],['Oil depot',161,127],['Blood',218,224]],
+  },
+  'oral-tu': {
+    alt: 'Oral testosterone undecanoate can move from the intestinal lumen through a villus into its central lymph vessel.',
+    labels: [['Lumen',182,31],['Villus',166,100],['Lymph',139,199]],
+  },
+} as const;
+const plate = plates[site];
+const pattern = 'fiber-'+site;
+---
+<svg viewBox="0 0 456 275" role="img" aria-label={plate.alt} class="delivery-plate">
+  <defs>
+    <pattern id={pattern} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M0 0v7" stroke="currentColor" opacity=".28" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+  <g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round">
+    {site === 'gel' && <>
+      <path d="M20 62H264V155Q236 180 210 155T157 155T104 155T51 155Q34 169 20 161Z" fill={'url(#'+pattern+')'}/>
+      {[0,1,2].map(i=><g transform={'translate(20 '+(63+i*11)+')'}>
+        <path d="M0 10H244"/>
+        {Array.from({length:7},(_,j)=><path d={'M'+(8+34*j+(i%2)*17)+' 0v10'}/>)}
+      </g>)}
+      <path d="M26 60Q51 56 73 41C113 12 158 39 184 45S223 46 258 60Z" class="pool"/>
+      {[45,85,193,233].map(x=><path d={'M'+x+' 222q-12-39 0-39t11 39'} stroke-width="2.5"/>)}
+    </>}
+    {site==='undecanoate' && <>
+      {Array.from({length:7},(_,i)=><g transform={'translate(20 '+(29+i*25)+')'}>
+        <rect width="245" height="20" rx="10" fill={'url(#'+pattern+')'}/>
+        <ellipse cx={i%2?213:36} cy="10" rx="9" ry="3.2" fill="currentColor"/>
+      </g>)}
+      <path d="M50 112C44 60 89 55 133 61S242 65 232 111 201 160 133 154 57 164 50 112Z" fill="var(--bg)"/>
+      <path class="pool" d="M66 111C60 76 93 64 134 73S224 76 216 110 178 147 133 140 72 146 66 111Z"/>
+      {[[93,98,9],[114,116,6],[170,94,5],[186,111,10],[193,91,3]].map(([cx,cy,r])=><circle cx={cx} cy={cy} r={r} stroke="var(--accent)"/>)}
+    </>}
+    {site !== 'oral-tu' ? <>
+      <rect x="20" y="213" width="244" height="22" rx="11" fill="var(--bg)"/>
+      {[41,81,120,164,200,246].map((x,i)=><ellipse cx={x} cy="224" rx="9" ry="4" transform={'rotate('+(i%2?16:-16)+' '+x+' 224)'} fill="var(--ink)" stroke="none"/>)}
+      <path class="flow" d={site==='gel' ? 'M140 53V199' : 'M140 105V199'}/>
+      <path class="tip" d="M131 189l9 14 9-14"/>
+    </> : <>
+      {[51,139,227].map((x,i)=><g transform={'translate('+x+' 0)'}>
+        <path d={'M-34 246V'+(i===1?86:140)+'a34 34 0 0 1 68 0V246'} fill={'url(#'+pattern+')'}/>
+        <path d={'M-20 246V'+(i===1?86:140)+'a20 20 0 0 1 40 0V246'} fill="var(--bg)"/>
+        <path d={'M-8 246V'+(i===1?113:166)+'a8 8 0 0 1 16 0V246'} class="pool"/>
+      </g>)}
+      <path d="M85 246h20m68 0h20"/>
+      <path class="flow" d="M55 35Q73 96 139 119V173"/>
+      <path class="tip" d="M130 163l9 14 9-14"/>
+    </>}
+  </g>
+  {plate.labels.map(([label,x,y])=><g fill="currentColor">
+    <circle cx={x} cy={y} r="3"/>
+    <path d={'M'+x+' '+y+'H300'} stroke="currentColor"/>
+    <text x="312" y={y+6} font-size="22">{label}</text>
+  </g>)}
+</svg>
+<style>
+  .delivery-plate { display:block; width:100%; max-width:36rem; margin:auto; font-family:var(--mono) }
+  .pool { stroke:var(--accent); fill:color-mix(in srgb,var(--accent) 22%,var(--bg)) }
+  .flow { stroke:var(--accent); stroke-width:4; stroke-dasharray:6 5 }
+  .tip { fill:var(--accent); stroke:var(--accent) }
+</style>

@@ -35,7 +35,10 @@ const atlasPath = '/atlas/molecular-identity/';
 assert.ok(pages.includes(atlasPath));
 const esterPath = '/atlas/esterification/';
 assert.ok(pages.includes(esterPath));
-assert.equal(pages.length, chapters.length + 6);
+const deliveryPath = '/atlas/pharmaceutical-delivery/';
+const routes = ['gel', 'undecanoate', 'oral-tu'];
+assert.ok(pages.includes(deliveryPath));
+assert.equal(pages.length, chapters.length + 7);
 const expectedForms = [
   ['identity','C19H28O2',0,'100.0'],
   ['propionate','C22H32O3',3,'83.7'],
@@ -114,6 +117,37 @@ try {
       assert.deepEqual(info.refs,[...new Set(refs)].map(id=>sources.find(s=>s.id===id).url));
       assert.deepEqual(info.schema.citation,info.refs);
     }
+    if (p === deliveryPath) {
+      const ids = [...routes, 'lymph', 'oral-trial', 'equivalence'];
+      assert.deepEqual(info.refs, ids.map(id=>sources.find(s=>s.id===id).url));
+      assert.deepEqual(info.schema.citation,info.refs);
+      for (const id of ids) assert.ok(info.hrefs.includes(origin+p+'#ref-'+id));
+      const options = page.locator('input[name=route]');
+      assert.equal(await options.count(),routes.length);
+      await options.first().focus();
+      for (const id of routes) {
+        const panel = page.locator('.route:visible');
+        assert.equal(await panel.getAttribute('id'),'route-'+id);
+        assert.ok(await panel.getByRole('img').getAttribute('aria-label'));
+        assert.ok(await panel.locator('a[href="#ref-'+id+'"]').isVisible());
+        await page.keyboard.press('ArrowRight');
+      }
+      // Table 2 reports proportions, not concentrations or an equivalence margin.
+      const rows = page.locator('.result');
+      assert.equal(await rows.count(),2);
+      for (const [index,n,total,low,high] of [[0,145,166,81.3,92],[1,48,55,75.5,94.7]]) {
+        const row = rows.nth(index);
+        const label = await row.innerText();
+        assert.ok(label.includes(n+' of '+total));
+        const percent = (100*n/total).toFixed(1);
+        assert.ok(label.includes(percent+'%'));
+        assert.ok(label.includes(low.toFixed(1)+'–'+high.toFixed(1)+'%'));
+        assert.equal(await row.locator('b').evaluate(el=>el.style.left),percent+'%');
+        const [start,width] = await row.locator('i').evaluate(el=>[parseFloat(el.style.left),parseFloat(el.style.width)]);
+        assert.equal(start,low);
+        assert.equal((start+width).toFixed(1),high.toFixed(1));
+      }
+    }
     if (p === esterPath) {
       assert.deepEqual(info.refs, info.schema.citation);
       const controls = page.locator('input[name=form]');
@@ -180,6 +214,12 @@ try {
         assert.ok(await page.locator('#atom-3').isVisible());
         await page.locator('.spot input[value="17"]').check();
       }
+      if (p === deliveryPath) {
+        for (const id of routes) {
+          await page.locator('input[value="'+id+'"]').check();
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), 'Route overflow '+id+' '+width);
+        }
+      }
       if (width === 320) continue;
       const violations = await page.evaluate(async () => (await window.axe.run(document,{
         runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}
@@ -205,6 +245,11 @@ try {
   await touch.goto(origin+esterPath);
   await touch.locator('input[value="undecanoate-structure"]').tap();
   assert.ok(await touch.locator('[data-form="undecanoate-structure"]').isVisible());
+  await touch.goto(origin+deliveryPath);
+  for (const id of routes) {
+    await touch.locator('input[value="'+id+'"]').tap();
+    assert.ok(await touch.locator('#route-'+id).isVisible());
+  }
   await touch.close();
   await page.goto(origin+'/');
   await page.locator('#theme').click();

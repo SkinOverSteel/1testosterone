@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Skeleton from '../../components/Skeleton.astro';
-import { atlas, esterAtlas, publication, path, subscript } from '../../lib/publication';
+import { atlas, esterAtlas, delivery, publication, subscript } from '../../lib/publication';
 import '../../styles/atlas.css';
 import '../../styles/esters.css';
 
@@ -108,6 +108,6 @@ const example = forms.find(f=>f.id==='cypionate')!;
         <a href={s.url}>{s.title} ↗</a><small>{s.publisher} · <a href={'/evidence/#'+s.id}>Evidence notes</a></small>
       </li>)}</ol>
     </section>
-    <a class="next" href={path('delivery')}><span class="mono">Continue reading</span>Delivery and exposure →</a>
+    <a class="next" href={delivery.path}><span class="mono">Next atlas</span>Pharmaceutical delivery explorer →</a>
   </article>
 </Base>

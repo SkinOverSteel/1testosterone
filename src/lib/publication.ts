@@ -10,7 +10,12 @@ export const esterAtlas = {
   path: '/atlas/esterification/',
   refs: ['identity', 'propionate', 'enanthate', 'cypionate', 'undecanoate-structure', 'atomic-weights', 'hydrolysis', 'undecanoate', 'equivalence'],
 };
-export const atlases = [atlas, esterAtlas];
+export const delivery = {
+  title: 'Pharmaceutical delivery explorer',
+  path: '/atlas/pharmaceutical-delivery/',
+  refs: ['gel', 'undecanoate', 'oral-tu', 'lymph', 'oral-trial', 'equivalence'],
+};
+export const atlases = [atlas, esterAtlas, delivery];
 export const subscript = (formula: string) => formula.replace(/\d/g, digit=>'₀₁₂₃₄₅₆₇₈₉'[Number(digit)]);
 export const number = (n: number) => String(n).padStart(2, '0');
 export const path = (id: string) => '/chapters/' + id + '/';
