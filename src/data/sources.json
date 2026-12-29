@@ -245,5 +245,32 @@
     "url": "https://openstax.org/books/organic-chemistry/pages/21-6-chemistry-of-esters",
     "scope": "Hydrolysis of a carboxylic ester yields an alcohol and a carboxylic acid. Conversion rates for individual formulations require separate evidence.",
     "checked": "2026-12-29"
+  },
+  {
+    "id": "oral-tu",
+    "kind": "Product label",
+    "publisher": "DailyMed · JATENZO",
+    "title": "Testosterone undecanoate capsules",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ed7b5d41-7475-4c10-99b9-b62b3434ae60",
+    "scope": "Sections 11 and 12.3 describe this oral formulation, its food effect and cleavage of the ester. The breakfast comparison applies to this product and these test meals.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "lymph",
+    "kind": "Human study",
+    "publisher": "Horst et al. · 1976 · PMID 966635",
+    "title": "Lymphatic absorption and metabolism of orally administered testosterone undecanoate in man",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/966635/",
+    "scope": "A tracer study detected orally administered testosterone undecanoate in lymph from four surgical patients. It cannot quantify lymphatic uptake for modern capsules.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "oral-trial",
+    "kind": "Human study",
+    "publisher": "Swerdloff et al. · 2020 · PMID 32382745",
+    "title": "A new oral testosterone undecanoate formulation restores testosterone to normal concentrations in hypogonadal men",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7282712/",
+    "scope": "Table 2 reports the primary analysis of a randomized, open-label trial in men with hypogonadism. The comparator was a 2% topical solution. Clarus Therapeutics funded the study. The endpoint alone cannot establish interchangeability.",
+    "checked": "2026-12-29"
   }
 ]

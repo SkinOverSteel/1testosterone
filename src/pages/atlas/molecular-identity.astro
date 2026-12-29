@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CarbonMap from '../../components/CarbonMap.astro';
 import Skeleton from '../../components/Skeleton.astro';
-import { atlas, esterAtlas, publication, subscript } from '../../lib/publication';
+import { atlas, esterAtlas, delivery, publication, subscript } from '../../lib/publication';
 import '../../styles/atlas.css';
 const { records } = await publication();
 const refs = atlas.refs.map(id => ({ id, ...records.get(id)! }));
@@ -34,6 +34,7 @@ const captions = {
       <nav aria-label="Atlas sections">
         <a href="#map">Carbon map</a><a href="#biosynthesis">Biosynthesis</a><a href="#metabolites">Metabolites</a><a href="#records">Identifiers</a><a href="#references">Sources</a>
         <a href={esterAtlas.path}>Esterification atlas →</a>
+        <a href={delivery.path}>Delivery explorer →</a>
       </nav>
     </header>
     <section id="map">

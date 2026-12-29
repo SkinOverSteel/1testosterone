@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import DeliveryPlate from '../../components/DeliveryPlate.astro';
+import { delivery, esterAtlas, path, publication } from '../../lib/publication';
+import '../../styles/atlas.css';
+import '../../styles/delivery.css';
+
+const { records } = await publication();
+const refs = delivery.refs.map(id => ({ id, ...records.get(id)! }));
+const routes = [
+  {
+    id: 'gel', label: 'Skin', product: 'Transdermal · Testosterone gel 1%', name: 'A reservoir in the skin',
+    mechanism: 'The gel contains unesterified testosterone. As the gel dries, some testosterone stays in the skin and passes gradually into the blood.',
+    finding: 'The label describes continued absorption over 24 hours. Blood concentrations can still rise and fall during that interval.',
+    source: 'Gel label',
+  },
+  {
+    id: 'undecanoate', label: 'Muscle', product: 'Intramuscular · Testosterone undecanoate', name: 'An oil depot in muscle',
+    mechanism: 'Oil holds the ester at the injection site. As the ester leaves the oil, enzymes in tissue can cleave the bond and release testosterone.',
+    finding: 'The median time to peak serum testosterone was 7 days, with a range of 4 to 42 days. Those times describe the peak. They cannot tell us how long an effect lasts.',
+    source: 'AVEED label',
+  },
+  {
+    id: 'oral-tu', label: 'Intestine', product: 'Oral · Testosterone undecanoate', name: 'A path through lymph',
+    mechanism: 'After the capsule releases its contents, the ester can enter lymph vessels in the intestine. Enzymes cleave the ester to release testosterone.',
+    finding: 'The label reports 25% lower testosterone exposure with a breakfast containing 15 g of fat than with one containing 30 g. That difference applies to this capsule and those test meals.',
+    source: 'JATENZO label',
+  },
+] as const;
+
+// Primary analysis, Swerdloff et al. (2020), Table 2. Use the published confidence limits.
+const groups = [
+  { name:'Oral undecanoate', count:145, total:166, low:81.3, high:92.0 },
+  { name:'Topical solution 2%', count:48, total:55, low:75.5, high:94.7 },
+].map(g=>({ ...g, percent:(100*g.count/g.total).toFixed(1) }));
+---
+<Base title={delivery.title} published="2026-12-29" references={refs.map(s=>s.url)}
+  description="Follow testosterone through skin, muscle and intestine. Compare three formulations and see what a randomized trial measured about exposure.">
+  <article class="atlas delivery">
+    <header>
+      <p class="tag">Pharmacokinetics</p>
+      <h1>Pharmaceutical delivery explorer</h1>
+      <p class="lead">A gel delivers testosterone through the skin. An injection and a capsule can carry the same ester, testosterone undecanoate, along different paths to the bloodstream.</p>
+      <nav aria-label="Explorer sections">
+        <a href="#routes">Delivery routes</a><a href="#comparison">Clinical comparison</a>
+        <a href="#references">Sources</a><a href={esterAtlas.path}>Esterification atlas →</a>
+      </nav>
+    </header>
+    <section id="routes">
+      <div class="plate-head"><h2>Where does absorption begin?</h2><p>Choose a site to trace the route.</p></div>
+      <div class="routes" role="radiogroup" aria-label="Site of absorption">
+        {routes.map((r,i)=><Fragment>
+          <label>
+            <input type="radio" name="route" value={r.id} checked={i===0} aria-controls={'route-'+r.id} aria-describedby={'summary-'+r.id} />
+            <span>{r.label}</span>
+          </label>
+          <div class="route" id={'route-'+r.id}>
+            <DeliveryPlate site={r.id}/>
+            <div class="observations">
+              <div class="mono">{r.product}</div>
+              <h3>{r.name}</h3>
+              <p id={'summary-'+r.id}>{r.mechanism} {r.id==='oral-tu' && <a href="#ref-lymph">Tracer study ↓</a>}</p>
+              <p>{r.finding}</p>
+              <a href={'#ref-'+r.id}>{r.source} · §12.3 ↓</a>
+            </div>
+          </div>
+        </Fragment>)}
+      </div>
+      <p class="source-line">The drawings show simplified pathways. The labels describe different measurements in separate studies, so the numbers cannot rank the routes.</p>
+      <div class="paired">
+        <div>
+          <h3>One ester, two routes</h3>
+          <p>The <a href="#ref-undecanoate">injection</a> and <a href="#ref-oral-tu">capsule</a> share the same <a href={esterAtlas.path+'#hydrolysis'}>chemical step</a>. Hydrolysis frees testosterone from undecanoate. What differs is how the ester leaves the formulation and enters the body.</p>
+        </div>
+        <div>
+          <h3>How do we know lymph is involved?</h3>
+          <p>In 1976, <a href="#ref-lymph">Horst and colleagues</a> detected the labeled ester in lymph from four surgical patients who took it orally. That finding establishes a pathway. The fraction that travels this way in a modern capsule remains a separate question.</p>
+        </div>
+      </div>
+    </section>
+    <section id="comparison">
+      <p class="tag">Human evidence · 2020</p>
+      <h2>What does a matching percentage mean?</h2>
+      <p class="context">In a randomized, open-label <a href="#ref-oral-trial">trial of men with hypogonadism</a>, researchers compared oral testosterone undecanoate with a 2% topical solution. The trial included neither the 1% gel nor the injection shown above.</p>
+      <figure class="intervals">
+        <figcaption>Participants whose 24-hour average fell within the study range</figcaption>
+        <p>Researchers averaged samples from the final visit using the study’s range of 252–907 ng/dL for total testosterone in NaF-EDTA plasma.</p>
+        {groups.map(g=><div class="result">
+          <div><strong>{g.name}</strong><span>{g.count} of {g.total}</span></div>
+          <div class="interval" aria-hidden="true">
+            <i style={{left:g.low+'%', width:(g.high-g.low)+'%'}}></i>
+            <b style={{left:g.percent+'%'}}></b>
+          </div>
+          <div><strong>{g.percent}%</strong><span>95% CI {g.low.toFixed(1)}–{g.high.toFixed(1)}%</span></div>
+        </div>)}
+        <div class="axis" aria-hidden="true">{[0,25,50,75,100].map(x=><span style={'--tick:'+x+'%'}>{x}%</span>)}</div>
+        <p class="source-line">Each dot marks a proportion. The line spans its 95% confidence interval (CI). <a href="#ref-oral-trial">Swerdloff et al., Table 2</a> · Primary analysis · Funded by Clarus Therapeutics.</p>
+      </figure>
+      <p class="context">Both proportions round to 87.3%. The smaller topical group has a wider confidence interval. A 24-hour average can also hide differences in peak and trough concentrations.</p>
+      <p class="limit">The trial counted people within a specified range after dose adjustments. Matching that percentage alone cannot establish <a href="#ref-equivalence">bioequivalence</a>, equal safety or interchangeability.</p>
+    </section>
+    <section id="references">
+      <h2>Sources</h2>
+      <ol class="refs">{refs.map(s=><li id={'ref-'+s.id}>
+        <a href={s.url}>{s.title} ↗</a><small>{s.publisher} · <a href={'/evidence/#'+s.id}>Evidence notes</a></small>
+      </li>)}</ol>
+    </section>
+    <a class="next" href={path('delivery')}><span class="mono">Continue reading</span>Delivery and exposure →</a>
+  </article>
+</Base>
