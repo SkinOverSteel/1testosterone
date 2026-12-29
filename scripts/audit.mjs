@@ -73,6 +73,17 @@ try {
   await once(server, 'listening');
   const origin = 'http://127.0.0.1:'+server.address().port;
   const page = await browser.newPage();
+  const sitemap = read('dist/sitemap.xml');
+  assert.match(read('dist/robots.txt'), /^Sitemap: https:\/\/1testosterone\.com\/sitemap\.xml$/m);
+  const locations = await page.evaluate(xml => {
+    const doc = new DOMParser().parseFromString(xml, 'application/xml');
+    if (doc.documentElement.localName !== 'urlset' ||
+        doc.documentElement.namespaceURI !== 'http://www.sitemaps.org/schemas/sitemap/0.9') {
+      throw Error('Invalid sitemap XML');
+    }
+    return [...doc.querySelectorAll('url > loc')].map(loc => loc.textContent);
+  }, sitemap);
+  assert.deepEqual(locations.sort(), pages.filter(p => p !== '/404.html').map(p => prod+p).sort());
   const errors = [], ids = new Map(), links = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('response', r => { if (!r.ok()) errors.push(r.status()+' '+r.url()); });
@@ -109,6 +120,14 @@ try {
     if (p !== '/404.html') {
       assert.equal(info.canonical,prod+p);
       assert.equal(info.schema.url,prod+p);
+    }
+    if (p === '/404.html') {
+      assert.equal(info.canonical, undefined);
+      assert.equal(info.schema, null);
+      assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex');
+      const recovery = await page.locator('main a').evaluateAll(links => links.map(link => link.href));
+      assert.ok(recovery.includes(origin+'/#chapters'));
+      assert.ok(recovery.includes(origin+atlasPath));
     }
     const chapter = chapters.find(c=>p==='/chapters/'+c.id+'/');
     if (chapter) {
