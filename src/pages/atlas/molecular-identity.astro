@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import CarbonMap from '../../components/CarbonMap.astro';
+import Skeleton from '../../components/Skeleton.astro';
+import { atlas, publication, path } from '../../lib/publication';
+import '../../styles/atlas.css';
+const { records } = await publication();
+const refs = atlas.refs.map(id => ({ id, ...records.get(id)! }));
+const molecules = (['identity','dht','estradiol','precursor'] as const).map(id => {
+  const source = records.get(id)!;
+  if (!source.molecule) throw Error('Missing molecular data for '+id);
+  return { id, ...source, ...source.molecule };
+});
+const subscript = (formula: string) => formula.replace(/\d/g, digit=>'₀₁₂₃₄₅₆₇₈₉'[Number(digit)]);
+const pathway = [
+  ['Cholesterol', 'CYP11A1', 'Cleaves the side chain to form pregnenolone.'],
+  ['Pregnenolone', 'CYP17A1', 'Adds a hydroxyl group at C17 on the α face.'],
+  ['17α-Hydroxypregnenolone', 'CYP17A1', 'Cleaves the bond between C17 and C20 to form dehydroepiandrosterone (DHEA).'],
+  ['DHEA', '3β-HSD2', 'Converts the C3 alcohol to a ketone and shifts the double bond from C5–C6 to C4–C5.'],
+  ['Androstenedione', '17β-HSD3', 'Reduces the C17 ketone to a 17β alcohol. The C3 ketone remains.'],
+];
+const captions = {
+  identity: ['Parent hormone','Look for the ketone at C3, the double bond between C4 and C5 and the methyl group at C19.'],
+  dht: ['5α-reductase','C4 and C5 gain one hydrogen each. The new hydrogen at C5 points below the reference plane. The C3 ketone remains.'],
+  estradiol: ['Aromatase','The A ring becomes aromatic, the C19 methyl group is lost and C3 carries a phenolic hydroxyl. The 17β alcohol remains.'],
+};
+---
+<Base title={atlas.title} description="Explore the 19 carbons of testosterone, trace a biosynthetic pathway and compare the structures of testosterone, DHT and estradiol."
+  published="2026-12-29" references={refs.map(r=>r.url)}>
+  <article class="atlas">
+    <header>
+      <p class="tag">Structural chemistry</p>
+      <h1>{atlas.title}</h1>
+      <p class="lead">Two of testosterone’s 19 carbons bond to oxygen. Follow C17 through biosynthesis, then compare what happens at C3 in two metabolites.</p>
+      <nav aria-label="Atlas sections">
+        <a href="#map">Carbon map</a><a href="#biosynthesis">Biosynthesis</a><a href="#metabolites">Metabolites</a><a href="#records">Identifiers</a><a href="#references">Sources</a>
+      </nav>
+    </header>
+    <section id="map">
+      <div class="plate-head">
+        <h2>Testosterone</h2>
+        <p id="map-help">Select a carbon or use the arrow keys to explore.</p>
+      </div>
+      <CarbonMap />
+      <div class="legend">
+        <span><svg aria-hidden="true" viewBox="0 0 32 14"><path d="M0 7 32 1v12z" fill="currentColor"/></svg>β · above the plane</span>
+        <span><svg aria-hidden="true" viewBox="0 0 32 14">{[1,2,3,4,5,6].map(i=><path stroke="currentColor" stroke-width="2.8" d={`M${5*i} ${7-i}v${2*i}`}/>)}</svg>α · below the plane</span>
+        <span>A–D · fused rings</span>
+      </div>
+      <p class="context">Read wedges in the conventional steroid orientation shown here. At C17, the hydroxyl points toward you. At C9 and C14, the hydrogens point away. The ring letters and carbon numbers stay fixed when you compare structures.</p>
+      <p class="source-line">See <a href="#ref-identity">testosterone</a>, <a href="#ref-numbering">steroid nomenclature</a> and <a href="#ref-cypionate">ester attachment</a>.</p>
+    </section>
+    <section id="biosynthesis">
+      <p class="tag">Biosynthesis</p>
+      <h2>From cholesterol to testosterone</h2>
+      <p class="context">In the adult testis, luteinizing hormone stimulates Leydig cells to make testosterone. This route passes through androstenedione. Another branch can pass through androstenediol.</p>
+      <div class="path-grid">
+        <ol class="pathway">
+          {pathway.map(([name,enzyme,action])=><li><h3>{name}</h3><p><span>{enzyme}</span> {action}</p></li>)}
+          <li><h3>Testosterone</h3></li>
+        </ol>
+        <div class="conversion">
+          <p class="mono">The final step · Carbon 17</p>
+          {(['precursor','identity'] as const).map(id=><figure>
+            <Skeleton compound={id} annotated={false}/>
+            <figcaption>{records.get(id)!.title}<span>{id==='precursor' ? 'C17=O' : 'C17–OH'}</span></figcaption>
+          </figure>)}
+        </div>
+      </div>
+      <p class="source-line">See <a href="#ref-steroidogenesis">gonadal pathways, figure 14</a>, <a href="#ref-leydig">Leydig cell physiology</a> and <a href="#ref-precursor">androstenedione</a>.</p>
+    </section>
+    <section id="metabolites">
+      <p class="tag">Metabolites</p>
+      <h2>Two paths from ring A</h2>
+      <p class="context">Compare the leftmost ring in each drawing. Two separate enzyme pathways lead from testosterone to dihydrotestosterone (DHT) or estradiol.</p>
+      <div class="comparison">
+        {molecules.map(({id,title,formula})=>id !== 'precursor' && <article>
+          <h3>{title}</h3>
+          <a class="formula" href={'#record-'+id}>{subscript(formula)} ↓</a>
+          <Skeleton compound={id} annotated={false} />
+          <strong>{captions[id][0]}</strong>
+          <p>{captions[id][1]}</p>
+        </article>)}
+      </div>
+      <p class="source-line">See <a href="#ref-feedback">androgen metabolism</a>, <a href="#ref-dht">DHT</a> and <a href="#ref-estradiol">17β-estradiol</a>.</p>
+      <p class="limit">These structures identify chemical changes. They cannot predict how much of each metabolite a particular tissue produces.</p>
+    </section>
+    <section id="records">
+      <p class="tag">Chemical records</p>
+      <h2>Molecular identifiers</h2>
+      <p class="context">Use the InChIKey to look up a structure across databases. Each link opens the ChEBI record for that compound.</p>
+      <dl class="identifiers">
+        {molecules.map(({id,title,url,formula,mass,key,publisher})=><div id={'record-'+id}>
+          <dt>{title}<a href={url}>{publisher} ↗</a></dt>
+          <dd><span>Formula</span>{subscript(formula)}</dd>
+          <dd><span>Average mass</span>{mass.toFixed(3)} Da</dd>
+          <dd><span>InChIKey</span>{key}</dd>
+        </div>)}
+      </dl>
+    </section>
+    <section id="references">
+      <h2>Sources</h2>
+      <ol class="refs">{refs.map(s=><li id={'ref-'+s.id}>
+        <a href={s.url}>{s.title} ↗</a><small>{s.publisher} · <a href={'/evidence/#'+s.id}>Evidence notes</a></small>
+      </li>)}</ol>
+    </section>
+    <a class="next" href={path('esterification')}><span class="mono">Continue reading</span>What changes at carbon 17 during esterification? →</a>
+  </article>
+</Base>

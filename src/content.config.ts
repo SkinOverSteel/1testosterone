@@ -17,9 +17,14 @@ const chapters = defineCollection({
 const sources = defineCollection({
   loader: file('src/data/sources.json'),
   schema: z.object({
-    kind: z.enum(['Chemical record', 'Product label', 'Human study', 'Review', 'Regulatory guidance', 'Historical record']),
+    kind: z.enum(['Chemical record', 'Chemical standard', 'Product label', 'Human study', 'Review', 'Regulatory guidance', 'Historical record']),
     publisher: text, title: text, url: z.url({ protocol: /^https$/ }),
     scope: text, checked: z.iso.date(),
+    molecule: z.object({
+      formula: z.string().regex(/^C\d+H\d+O\d+$/),
+      mass: z.number().positive(),
+      key: z.string().regex(/^[A-Z]{14}-[A-Z]{10}-[A-Z]$/),
+    }).optional(),
   }),
 });
 export const collections = { chapters, sources };

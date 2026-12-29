@@ -31,7 +31,9 @@ for (const file of readdirSync('dist', { recursive: true, withFileTypes: true })
 }
 const pages = [...files.keys()].filter(p => p.endsWith('/') || p.endsWith('.html'));
 const prod = 'https://1testosterone.com';
-assert.equal(pages.length, chapters.length + 4);
+const atlasPath = '/atlas/molecular-identity/';
+assert.ok(pages.includes(atlasPath));
+assert.equal(pages.length, chapters.length + 5);
 for (const p of pages.filter(p=>p !== '/404.html')) {
   assert.ok(read('dist/sitemap-0.xml').includes('<loc>'+prod+p+'</loc>'), 'Missing sitemap URL '+p);
 }
@@ -98,12 +100,42 @@ try {
       assert.deepEqual(info.refs,[...new Set(refs)].map(id=>sources.find(s=>s.id===id).url));
       assert.deepEqual(info.schema.citation,info.refs);
     }
+    if (p === atlasPath) {
+      assert.deepEqual(info.refs, info.schema.citation);
+      for (const source of sources.filter(s=>s.molecule)) {
+        assert.ok(info.refs.includes(source.url));
+        const row = page.locator('#record-'+source.id);
+        assert.equal(await row.locator('a').getAttribute('href'), source.url);
+        assert.ok((await row.textContent()).includes(source.molecule.key));
+      }
+      const structures = page.locator('.comparison svg');
+      assert.equal(await structures.count(), 3);
+      assert.equal(await structures.nth(0).locator('[data-bond="4=5"]').count(), 1);
+      assert.equal(await structures.nth(1).locator('[data-bond="4=5"]').count(), 0);
+      assert.equal(await structures.nth(1).locator('[data-bond="5a-H"]').count(), 1);
+      assert.equal(await structures.nth(2).locator('[data-carbon="19"]').count(), 0);
+      assert.equal(await structures.nth(2).locator('[data-ring="aromatic"]').count(), 1);
+      assert.equal(await page.locator('.conversion [data-bond="17=O"]').count(), 1);
+      const controls = page.locator('input[name="carbon"]');
+      assert.equal(await controls.count(),19);
+      await controls.nth(16).focus();
+      for (let i=0; i<19; i++) {
+        const selected = (16+i)%19+1;
+        assert.equal(await page.locator('.detail:visible').getAttribute('id'),'atom-'+selected);
+        await page.keyboard.press('ArrowRight');
+      }
+    }
     await page.addScriptTag({ content: axe.source });
     for (const [width,colorScheme] of [[1440,'light'],[375,'dark'],[320,'light']]) {
       await page.emulateMedia({colorScheme});
       await page.setViewportSize({width, height:900});
       await page.evaluate(()=>document.fonts.ready);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), 'Overflow '+p+' '+width);
+      if (p === atlasPath) {
+        await page.locator('.spot input[value="3"]').check();
+        assert.ok(await page.locator('#atom-3').isVisible());
+        await page.locator('.spot input[value="17"]').check();
+      }
       if (width === 320) continue;
       const violations = await page.evaluate(async () => (await window.axe.run(document,{
         runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}
@@ -122,6 +154,11 @@ try {
     assert.ok(files.has(u.pathname),p+' → '+u.pathname);
     if (u.hash) assert.ok(ids.get(u.pathname)?.has(decodeURIComponent(u.hash.slice(1))),p+' → '+u.href);
   }
+  const touch = await browser.newPage({ hasTouch:true, javaScriptEnabled:false, viewport:{width:390,height:844} });
+  await touch.goto(origin+atlasPath);
+  await touch.locator('.spot input[value="5"]').tap();
+  assert.ok(await touch.locator('#atom-5').isVisible());
+  await touch.close();
   await page.goto(origin+'/');
   await page.locator('#theme').click();
   await page.reload();

@@ -1,0 +1,75 @@
+.atlas { --rule: 1px solid var(--line); padding-top: clamp(1.75rem,3vw,3rem) }
+.atlas h1 { font-size:clamp(2.65rem,5.6vw,5rem); margin:1.1rem 0 }
+.atlas .lead { max-width:51rem; font-size:clamp(1.125rem,1.55vw,1.45rem) }
+.atlas nav, .atlas .legend { display:flex; gap:.65rem 2rem; flex-wrap:wrap }
+.atlas nav { margin:1.4rem 0 1.75rem; padding:.85rem 0; border-block:var(--rule); font-weight:500 }
+.atlas nav a, .atlas .source-line a, .atlas .formula, .identifiers a { color:var(--accent); text-decoration:underline; text-decoration-thickness:1px }
+.atlas nav a:hover, .atlas .source-line a:hover, .atlas .formula:hover, .identifiers a:hover { color:var(--ink) }
+.atlas section + section { margin-top:var(--block); padding-top:2.75rem; border-top:1px solid var(--ink) }
+.atlas .tag + h2 { margin-top:1rem }
+.atlas h2 { font-size:clamp(2rem,3vw,2.95rem) }
+.atlas .plate-head { display:flex; align-items:baseline; flex-wrap:wrap; gap:.6rem 1.75rem; margin-bottom:1.2rem }
+.atlas .plate-head p { color:var(--muted); font-size:1rem }
+.atlas .legend { margin:1.4rem 0; font: .85rem/1.5 var(--mono); color:var(--accent) }
+.atlas .legend span { display:flex; gap:.5rem; align-items:center }
+.atlas .legend svg { width:1.9rem }
+.atlas .context { font:var(--body)/1.55 var(--serif); max-width:48rem; color:var(--copy); margin-top:1.25rem }
+.atlas .source-line { margin-top:1rem; font-size:.97rem; line-height:1.65 }
+.atlas .path-grid { display:grid; grid-template-columns:1.25fr 1fr; margin:2.5rem 0 1.7rem; gap:var(--gap); align-items:start }
+.pathway { list-style:none; padding:0 0 0 .5rem }
+.pathway li { padding:0 0 1.75rem 1.7rem; position:relative }
+.pathway li:not(:last-child)::after { content:''; position:absolute; top:.8rem; bottom:-.8rem; width:1px; left:0; background:var(--accent); z-index:-1 }
+.pathway li::before { content:''; position:absolute; top:.42rem; left:-.37rem; width:.65rem; height:.65rem; border-radius:50%; background:var(--bg); border:1px solid var(--accent) }
+.pathway li:last-child { padding-bottom:0; color:var(--accent) }
+.pathway li:last-child::before { background:var(--accent) }
+.atlas h3 { font-size:clamp(1.15rem,1.72vw,1.6rem); letter-spacing:-.025em; line-height:1.2 }
+.pathway p, .comparison p { max-width:33rem; margin-top:.65rem; color:var(--copy); font:1.075rem/1.52 var(--serif) }
+.pathway span, .conversion figcaption span, .atlas .formula { font:.95rem/1.5 var(--mono); color:var(--accent) }
+.pathway span { display:block; font-size:.86rem; margin-bottom:.2rem }
+.conversion { padding:1.75rem; background:var(--tint) }
+.conversion figure { max-width:24rem; margin:auto }
+.conversion figure + figure { margin-top:1.75rem }
+.conversion svg, .comparison svg { width:100%; display:block }
+.conversion figcaption { padding-top:.7rem; font-weight:500; gap:.6rem; flex-wrap:wrap }
+.atlas .comparison { display:grid; grid-template-columns:repeat(3,1fr); margin:2.2rem 0 1.6rem; border-block:var(--rule) }
+.comparison article { padding:2rem clamp(1rem,2vw,2rem) }
+.comparison article + article { border-left:var(--rule) }
+.comparison article:first-child { background:var(--tint) }
+.comparison .formula { display:inline-block; margin-top:.5rem }
+.comparison svg { margin:1.2rem auto 1.5rem; max-width:23rem }
+.comparison strong { font-weight:600; color:var(--accent) }
+.atlas .limit { margin-top:2rem; max-width:46rem; border-left:2px solid var(--note); padding-left:1.25rem; color:var(--note) }
+.identifiers { margin:2.25rem 0 0 }
+.identifiers div { border-top:var(--rule); padding:1.35rem 0; display:grid; gap:1.25rem; grid-template-columns:1.35fr .8fr 1fr 1.65fr; align-items:baseline }
+.identifiers dt { font-size:1.14rem; font-weight:600 }
+.identifiers dt a { display:block; margin-top:.25rem; font: .83rem/1.5 var(--mono) }
+.identifiers dd { font:.94rem/1.5 var(--mono); margin:0; overflow-wrap:anywhere }
+.identifiers dd span { font:.86rem/1.4 var(--sans); display:block; color:var(--muted); margin-bottom:.4rem }
+.identifiers div:target { background:var(--tint) }
+.atlas .refs { columns:2; column-gap:var(--gap); margin-top:1.35rem }
+.atlas .refs li { break-inside:avoid }
+@media(max-width:1000px) {
+  .atlas .comparison { grid-template-columns:1fr }
+  .comparison article { display:grid; grid-template-columns:40% 1fr; column-gap:1.25rem }
+  .comparison svg { grid-area:1/1/5/2; align-self:center; margin:0 }
+  .comparison article + article { border-left:none; border-top:var(--rule) }
+  .comparison strong { margin-top:1rem }
+  .identifiers div { grid-template-columns:1fr 1fr }
+  .identifiers dt, .identifiers dd:last-child { grid-column:1/-1 }
+  .identifiers dt a { display:inline-block; margin-left:.7rem }
+}
+@media(max-width:760px) {
+  .atlas .path-grid { grid-template-columns:1fr; gap:2rem }
+  .atlas .refs { columns:1 }
+  .atlas nav { gap:.9rem 1.3rem; font-size:.94rem; margin:1.25rem 0 2rem }
+  .atlas .legend { gap:.6rem 1rem; font-size:.77rem }
+  .atlas section + section { padding-top:2rem }
+  .conversion { padding:1.1rem }
+}
+@media(max-width:570px) {
+  .comparison article { display:block; padding:1.5rem 1rem }
+  .comparison svg { margin:1rem auto }
+  .identifiers dt a { margin-left:0; display:block }
+  .identifiers dd { font-size:.87rem }
+  .atlas .plate-head p { font-size:.96rem }
+}

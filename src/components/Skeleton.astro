@@ -1,21 +1,49 @@
 ---
-const { compact = false } = Astro.props;
+interface Props {
+  compact?: boolean;
+  annotated?: boolean;
+  compound?: 'identity' | 'precursor' | 'dht' | 'estradiol';
+}
+const { compact = false, annotated = true, compound = 'identity' } = Astro.props;
+const description = {
+  identity: 'Testosterone. Four fused rings with a carbon 3 ketone, a carbon 4 to 5 double bond, and a 17 beta hydroxyl group.',
+  precursor: 'Androstenedione. Ketones at carbons 3 and 17 and a carbon 4 to 5 double bond.',
+  dht: 'Dihydrotestosterone. The carbon 4 to 5 bond is single. Hydrogen at carbon 5 points below the ring plane.',
+  estradiol: 'Estradiol. Aromatic A ring, no carbon 19 methyl group, hydroxyls at carbons 3 and 17.',
+};
+const keto17 = compound === 'precursor';
+const aromatic = compound === 'estradiol';
+const reduced = compound === 'dht';
+const annotations = !compact && annotated && compound === 'identity';
 ---
-<svg viewBox="0 0 540 330" class="structure" role="img" aria-label="Testosterone. Four fused rings with a carbon 3 ketone, a carbon 4 to 5 double bond, and a 17 beta hydroxyl group.">
+<svg viewBox="0 0 540 330" class="structure" role="img" aria-label={description[compound]}>
   <g fill="none" stroke="currentColor" stroke-width={compact ? 9 : 3.4} stroke-linejoin="round">
     <path d="M104 254v-60l52-30 52 30v60l-52 30zM208 194l52-30 52 30v60l-52 30-52-30M260 164v-60l52-30 52 30v60l-52 30M364 104l57-18.5 35 48.5-35 48.5-57-18.5"/>
-    <path d="m156 274 43-25M104 249l-41 24m45-17-41 24"/>
+    {!reduced && <path data-bond="4=5" d="m156 274 43-25"/>}
+    {aromatic
+      ? <path data-ring="aromatic" d="M113 201v46M156 174l43 25M104 254l-39 22"/>
+      : <path data-bond="3=O" d="M104 249l-41 24m45-17-41 24"/>}
+    {keto17 && <path data-bond="17=O" d="M416 84l35-34m-29 40 35-34"/>}
   </g>
   <g fill="currentColor">
-    <path d="M208 196l-6-62h12zM364 106l-6-62h12zM421 87l27-37 8 9z"/>
+    {!aromatic && <path data-carbon="19" d="M208 196l-6-62h12z"/>}
+    <path d="M364 106l-6-62h12z"/>
+    {!keto17 && <path data-bond="17-OH" d="M421 87l27-37 8 9z"/>}
     {!compact && <>
       <path d="M312 196l-5-33h10z"/>
       {[0,1,2,3,4,5].map(i => <path stroke="currentColor" stroke-width="2.8" d={`M${259-i} ${169+5*i}h${2+2*i} M${363-i} ${169+5*i}h${2+2*i}`}/>)}
       <g font-size="18" text-anchor="middle"><text x="260" y="215">H</text><text x="312" y="156">H</text><text x="364" y="215">H</text></g>
     </>}
+    {reduced && <g data-bond="5a-H" fill="var(--accent)">
+      {[0,1,2,3,4,5].map(i => <path stroke="var(--accent)" stroke-width="2.8" d={`M${207-i} ${259+5*i}h${2+2*i}`}/>)}
+      <text x="208" y="308" font-size="23" text-anchor="middle">H</text>
+    </g>}
   </g>
-  <g fill="var(--accent)" font-size="30" font-weight="600"><text x="34" y="296">O</text><text x="457" y="53">OH</text></g>
-  {!compact && <g class="labels" fill="var(--accent)" font-size="14">
+  <g fill="var(--accent)" font-size="30" font-weight="600">
+    <text x="58" y="296" text-anchor="end">{aromatic ? 'HO' : 'O'}</text>
+    <text x="457" y="53">{keto17 ? 'O' : 'OH'}</text>
+  </g>
+  {annotations && <g class="labels" fill="var(--accent)" font-size="14">
     <path fill="none" stroke="currentColor" stroke-width="1" d="M46 262V137l18-18h65M478 65v134l-21 21h-34M181 275v27l14 12h58"/>
     <text x="64" y="109">3-KETONE</text><text x="423" y="242">17β-OH</text><text x="201" y="304">Δ⁴ BOND</text>
   </g>}

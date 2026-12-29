@@ -1,5 +1,10 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
+export const atlas = {
+  title: 'Molecular identity atlas',
+  path: '/atlas/molecular-identity/',
+  refs: ['identity', 'numbering', 'steroidogenesis', 'leydig', 'precursor', 'feedback', 'dht', 'estradiol', 'cypionate'],
+};
 export const number = (n: number) => String(n).padStart(2, '0');
 export const path = (id: string) => '/chapters/' + id + '/';
 export const date = (day: string) => new Date(day).toLocaleDateString('en-GB', {
@@ -13,7 +18,10 @@ export async function publication() {
   const chapters = (await getCollection('chapters')).sort((a,b) => a.data.order - b.data.order);
   const sources = (await getCollection('sources')).sort((a,b) => a.data.kind.localeCompare(b.data.kind) || a.id.localeCompare(b.id));
   const records = new Map(sources.map(s => [s.id, s.data]));
-  const used = new Set<string>();
+  const used = new Set(atlas.refs);
+  for (const ref of used) {
+    if (!records.has(ref)) throw Error('Unresolved atlas citation ' + ref);
+  }
   chapters.forEach((chapter, i) => {
     if (chapter.data.order !== i + 1) throw Error('Check reading order at ' + chapter.id);
     for (const section of chapter.data.sections) {

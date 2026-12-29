@@ -2,7 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Plate from '../../components/Plate.astro';
-import { publication, path, number, citations, date } from '../../lib/publication';
+import { publication, path, number, citations, date, atlas } from '../../lib/publication';
 export const getStaticPaths = (async () => {
   const { chapters, records } = await publication();
   return chapters.map((chapter,i) => ({
@@ -25,6 +25,8 @@ const { title, summary, sections, order, published } = chapter.data;
     </div>
     <div class="columns">
       <nav class="contents" aria-label="On this page"><strong class="mono">In this chapter</strong>
+        {['molecular-identity','physiology','esterification'].includes(chapter.id) &&
+          <a class="atlas-link" href={atlas.path + (chapter.id === 'physiology' ? '#biosynthesis' : '')}>{atlas.title} ↗</a>}
         {sections.map((s,i)=><a href={'#section-'+(i+1)}>{s.heading}</a>)}
       </nav>
       <div class="prose">

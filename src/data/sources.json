@@ -6,7 +6,12 @@
     "title": "Testosterone",
     "url": "https://www.ebi.ac.uk/chebi/CHEBI:17347",
     "scope": "Structure, formula, stereochemistry and human metabolite status. A chemical record cannot predict exposure.",
-    "checked": "2026-12-29"
+    "checked": "2026-12-29",
+    "molecule": {
+      "formula": "C19H28O2",
+      "mass": 288.431,
+      "key": "MUMGGOZAMZWBJJ-DYKIIFRCSA-N"
+    }
   },
   {
     "id": "leydig",
@@ -114,6 +119,66 @@
     "title": "The history of discovery, synthesis and development of testosterone for clinical use",
     "url": "https://pubmed.ncbi.nlm.nih.gov/30959485/",
     "scope": "A retrospective history of isolation, synthesis and the development of pharmaceutical delivery.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "numbering",
+    "kind": "Chemical standard",
+    "publisher": "IUPAC–IUB · 1989",
+    "title": "Nomenclature of steroids, section 3S-1",
+    "url": "https://iupac.qmul.ac.uk/steroid/3S01.html",
+    "scope": "Defines the ring letters, carbon numbering and orientation of α and β bonds in a conventional steroid projection.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "precursor",
+    "kind": "Chemical record",
+    "publisher": "ChEBI · 16422",
+    "title": "Androstenedione",
+    "url": "https://www.ebi.ac.uk/chebi/CHEBI:16422",
+    "scope": "Identifies the precursor with ketones at carbons 3 and 17.",
+    "checked": "2026-12-29",
+    "molecule": {
+      "formula": "C19H26O2",
+      "mass": 286.415,
+      "key": "AEMFNILZOJDQLW-QAGGRKNESA-N"
+    }
+  },
+  {
+    "id": "dht",
+    "kind": "Chemical record",
+    "publisher": "ChEBI · 16330",
+    "title": "5α-Dihydrotestosterone",
+    "url": "https://www.ebi.ac.uk/chebi/CHEBI:16330",
+    "scope": "Specifies reduction of the C4–C5 bond and the orientation of hydrogen at carbon 5.",
+    "checked": "2026-12-29",
+    "molecule": {
+      "formula": "C19H30O2",
+      "mass": 290.447,
+      "key": "NVKAWKQGWWIWPM-ABEVXSGRSA-N"
+    }
+  },
+  {
+    "id": "estradiol",
+    "kind": "Chemical record",
+    "publisher": "ChEBI · 16469",
+    "title": "17β-Estradiol",
+    "url": "https://www.ebi.ac.uk/chebi/CHEBI:16469",
+    "scope": "Records the aromatic A ring, 18-carbon skeleton and 17β configuration.",
+    "checked": "2026-12-29",
+    "molecule": {
+      "formula": "C18H24O2",
+      "mass": 272.388,
+      "key": "VOXZDWNPVJITMN-ZBRFXRBCSA-N"
+    }
+  },
+  {
+    "id": "steroidogenesis",
+    "kind": "Review",
+    "publisher": "Miller & Auchus · Endocrine Reviews · 2011",
+    "title": "The Molecular Biology, Biochemistry, and Physiology of Human Steroidogenesis and Its Disorders",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3365799/",
+    "scope": "Figure 14 maps gonadal steroid synthesis. The atlas follows the human Leydig cell branch through androstenedione. A parallel route through androstenediol also exists.",
     "checked": "2026-12-29"
   }
 ]
