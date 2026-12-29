@@ -33,7 +33,21 @@ const pages = [...files.keys()].filter(p => p.endsWith('/') || p.endsWith('.html
 const prod = 'https://1testosterone.com';
 const atlasPath = '/atlas/molecular-identity/';
 assert.ok(pages.includes(atlasPath));
-assert.equal(pages.length, chapters.length + 5);
+const esterPath = '/atlas/esterification/';
+assert.ok(pages.includes(esterPath));
+assert.equal(pages.length, chapters.length + 6);
+const expectedForms = [
+  ['identity','C19H28O2',0,'100.0'],
+  ['propionate','C22H32O3',3,'83.7'],
+  ['enanthate','C26H40O3',7,'72.0'],
+  ['cypionate','C27H40O3',3,'69.9'],
+  ['undecanoate-structure','C30H48O3',11,'63.2'],
+];
+for (const record of sources.filter(s=>s.molecule)) {
+  const {formula,mass} = record.molecule;
+  const [c,h,o] = formula.match(/\d+/g).map(Number);
+  assert.equal(c*12011 + h*1008 + o*15999, Math.round(mass*1000),record.id);
+}
 for (const p of pages.filter(p=>p !== '/404.html')) {
   assert.ok(read('dist/sitemap-0.xml').includes('<loc>'+prod+p+'</loc>'), 'Missing sitemap URL '+p);
 }
@@ -100,9 +114,39 @@ try {
       assert.deepEqual(info.refs,[...new Set(refs)].map(id=>sources.find(s=>s.id===id).url));
       assert.deepEqual(info.schema.citation,info.refs);
     }
+    if (p === esterPath) {
+      assert.deepEqual(info.refs, info.schema.citation);
+      const controls = page.locator('input[name=form]');
+      assert.equal(await controls.count(), expectedForms.length);
+      await controls.first().check();
+      for (const [id,formula,count,percent] of expectedForms) {
+        const record = sources.find(s=>s.id===id);
+        assert.equal(record.molecule.formula,formula);
+        assert.ok(info.refs.includes(record.url));
+        const sheet = page.locator('.sheet:visible');
+        assert.equal(await sheet.getAttribute('data-form'), id);
+        assert.equal((await sheet.locator('strong').innerText()).normalize('NFKC'),formula);
+        assert.equal(await sheet.locator('[data-bond="4=5"]').count(),1);
+        assert.equal(await sheet.locator('[data-bond="17-OH"]').count(),count ? 0 : 1);
+        assert.equal(await sheet.locator('[data-bond="ester"]').count(),count ? 1 : 0);
+        assert.equal(await sheet.locator('[data-bond="carbonyl"]').count(),count ? 1 : 0);
+        assert.equal(await sheet.locator('[data-ring="cyclopentyl"]').count(),id==='cypionate' ? 1 : 0);
+        if (count) assert.equal(await sheet.locator('polyline').evaluate(el=>el.points.numberOfItems),count);
+        const row = page.locator('[data-record="'+id+'"]');
+        assert.equal(await row.locator('a').getAttribute('href'),record.url);
+        assert.ok((await row.textContent()).includes(record.molecule.mass.toFixed(3)));
+        assert.equal(await row.locator('b').innerText(),percent+'%');
+        assert.equal(await row.locator('i').evaluate(el=>parseFloat(el.style.width)), Number(percent));
+        await page.keyboard.press('ArrowRight');
+      }
+      await page.locator('.method summary').click();
+      for (const [id] of expectedForms) {
+        assert.ok((await page.locator('.method').innerText()).includes(sources.find(s=>s.id===id).molecule.key));
+      }
+    }
     if (p === atlasPath) {
       assert.deepEqual(info.refs, info.schema.citation);
-      for (const source of sources.filter(s=>s.molecule)) {
+      for (const source of sources.filter(s=>['identity','precursor','dht','estradiol'].includes(s.id))) {
         assert.ok(info.refs.includes(source.url));
         const row = page.locator('#record-'+source.id);
         assert.equal(await row.locator('a').getAttribute('href'), source.url);
@@ -158,6 +202,9 @@ try {
   await touch.goto(origin+atlasPath);
   await touch.locator('.spot input[value="5"]').tap();
   assert.ok(await touch.locator('#atom-5').isVisible());
+  await touch.goto(origin+esterPath);
+  await touch.locator('input[value="undecanoate-structure"]').tap();
+  assert.ok(await touch.locator('[data-form="undecanoate-structure"]').isVisible());
   await touch.close();
   await page.goto(origin+'/');
   await page.locator('#theme').click();

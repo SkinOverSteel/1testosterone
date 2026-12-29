@@ -1,0 +1,73 @@
+.esters .selector { display:grid; grid-template-columns:repeat(5,1fr); border-block:var(--rule) }
+.selector label { grid-row:1; position:relative; cursor:pointer }
+.selector input { position:absolute; inset:0; margin:0; width:100%; height:100%; opacity:0; cursor:pointer }
+.selector label span { display:block; padding:.95rem .2rem; text-align:center; border-bottom:var(--rule); font-weight:500 }
+.selector label:hover input:not(:checked) + span { background:var(--tint) }
+.selector input:focus-visible + span { outline:2px solid var(--ink); outline-offset:-5px }
+.selector input:checked + span { background:var(--accent); color:var(--bg); outline-color:var(--bg) }
+.selector .sheet { grid-area:2/1/3/-1; display:grid; grid-template-columns:1.8fr 1fr; visibility:hidden }
+.selector label:has(:checked) + .sheet { visibility:visible }
+.structure-field { position:relative; display:grid; align-items:center; padding:1.4rem 1rem 2.9rem; background:radial-gradient(circle, color-mix(in srgb, var(--steel) 25%, transparent) .85px, transparent 1px) center / 18px 18px }
+.structure-field svg { width:100%; display:block; height:auto }
+.sheet[data-form=identity] svg { width:50% }
+.drawing-key { display:flex; position:absolute; bottom:1rem; left:1.25rem; align-items:center; gap:.65rem; font:.8rem/1.4 var(--mono); color:var(--accent) }
+.drawing-key i { height:3px; width:2rem; background:currentColor }
+.readout { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:clamp(1.35rem,2.6vw,2.8rem); background:var(--tint) }
+.readout strong { font:400 clamp(2rem,3.9vw,3.7rem)/1.2 var(--mono); letter-spacing:-.04em; margin:.5rem 0 1.5rem; color:var(--accent) }
+.readout h3 { font-size:clamp(1.12rem,1.55vw,1.45rem); letter-spacing:-.02em; overflow-wrap:anywhere }
+.readout p, .method p { font:1.09rem/1.5 var(--serif); margin:.7rem 0; color:var(--copy) }
+.readout a, .method a, .esters .context a { text-decoration:underline; color:var(--accent) }
+.readout a { font:.85rem var(--mono); margin-top:.7rem }
+.esters h2 { max-width:47rem }
+.matrix { margin:2.5rem 0 1.25rem }
+.matrix > div { display:grid; grid-template-columns:1.2fr .95fr 1fr 1.65fr; gap:1rem; padding:1.3rem 0; border-bottom:var(--rule); align-items:center }
+.matrix .heading { padding:.8rem 0; border-color:var(--ink) }
+.mass-row { font:clamp(.9rem,1.2vw,1.05rem) var(--mono) }
+.mass-row a { font:500 clamp(1.05rem,1.35vw,1.35rem) var(--sans); letter-spacing:-.02em }
+.mass-row small { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.fraction { display:grid; grid-template-columns:auto 4.5em; align-items:center; text-align:right }
+.fraction b { font-weight:400 }
+.track { height:.75rem; background:var(--tint) }
+.track i { height:100%; background:var(--accent); display:block }
+.mass-row[data-record=identity] .track i { background:var(--copy) }
+.method { max-width:48rem }
+.method summary { color:var(--accent); border:none }
+.method .equation { padding:1.2rem; font:clamp(.85rem,1.5vw,1.1rem)/1.5 var(--mono); background:var(--tint) }
+.method dl div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.35rem 1rem; padding:.85rem 0; border-top:var(--rule) }
+.method dd { margin:0; font:.88rem/1.6 var(--mono); overflow-wrap:anywhere }
+.reaction { display:grid; grid-template-columns:auto auto auto auto auto auto auto; align-items:center; gap:1rem; margin:2rem 0 1rem; padding:2rem; background:var(--tint); text-align:center; font:clamp(1rem,1.5vw,1.35rem)/1.5 var(--mono) }
+.reaction span { display:block; margin-bottom:.65rem; font:500 1rem var(--sans); color:var(--accent) }
+.reaction b { font:400 1.6rem var(--sans) }
+.reaction .yields { font-size:2.3rem; color:var(--accent) }
+@media(max-width:940px) {
+  .selector .sheet { grid-template-columns:1fr }
+  .selector label span { font-size:.88rem }
+  .readout strong { font-size:2.1rem; margin-bottom:1rem }
+  .matrix > div { grid-template-columns:1.2fr .95fr 1fr 1.1fr; gap:.5rem }
+  .reaction { gap:.6rem; padding:1.5rem .6rem }
+}
+@media(max-width:760px) {
+  .esters .selector { grid-template-columns:repeat(2,1fr) }
+  .selector label { grid-row:auto }
+  .selector label:first-child { grid-column:1/-1 }
+  .selector .sheet { grid-row:4; grid-column:1/-1 }
+  .selector label span { padding:.74rem .25rem }
+  .structure-field { padding:1.25rem 0 2.25rem }
+  .structure-field svg { stroke-width:4.5 }
+  .structure-field svg text { font-size:31px }
+  .structure-field svg text[font-size="23"] { font-size:23px }
+  .drawing-key { bottom:.65rem; left:.5rem; font-size:.74rem }
+  .matrix .heading { display:none }
+  .matrix > .mass-row { grid-template-columns:1fr 1fr; gap:1rem; border-top:var(--rule); border-bottom:0 }
+  .mass-row > a, .fraction { grid-column:1/-1 }
+  .mass-row > a { font-size:1.18rem }
+  .mass-row small { display:block; position:static; width:auto; height:auto; clip-path:none; white-space:normal; font:.9rem var(--sans); color:var(--muted); margin:0 0 .3rem; text-align:left }
+  .fraction small { grid-column:1/-1 }
+  .reaction { grid-template-columns:1fr auto 1fr; font-size:clamp(.8rem,3.3vw,1.06rem) }
+  .reaction .yields { grid-column:1/-1; transform:rotate(90deg); justify-self:center }
+  .reaction span { font-size:.88rem }
+}
+@media print {
+  .selector label { display:none }
+  .selector .sheet { visibility:visible; grid-area:auto/1/auto/-1; break-inside:avoid }
+}

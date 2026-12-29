@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CarbonMap from '../../components/CarbonMap.astro';
 import Skeleton from '../../components/Skeleton.astro';
-import { atlas, publication, path } from '../../lib/publication';
+import { atlas, esterAtlas, publication, subscript } from '../../lib/publication';
 import '../../styles/atlas.css';
 const { records } = await publication();
 const refs = atlas.refs.map(id => ({ id, ...records.get(id)! }));
@@ -11,7 +11,6 @@ const molecules = (['identity','dht','estradiol','precursor'] as const).map(id =
   if (!source.molecule) throw Error('Missing molecular data for '+id);
   return { id, ...source, ...source.molecule };
 });
-const subscript = (formula: string) => formula.replace(/\d/g, digit=>'₀₁₂₃₄₅₆₇₈₉'[Number(digit)]);
 const pathway = [
   ['Cholesterol', 'CYP11A1', 'Cleaves the side chain to form pregnenolone.'],
   ['Pregnenolone', 'CYP17A1', 'Adds a hydroxyl group at C17 on the α face.'],
@@ -34,6 +33,7 @@ const captions = {
       <p class="lead">Two of testosterone’s 19 carbons bond to oxygen. Follow C17 through biosynthesis, then compare what happens at C3 in two metabolites.</p>
       <nav aria-label="Atlas sections">
         <a href="#map">Carbon map</a><a href="#biosynthesis">Biosynthesis</a><a href="#metabolites">Metabolites</a><a href="#records">Identifiers</a><a href="#references">Sources</a>
+        <a href={esterAtlas.path}>Esterification atlas →</a>
       </nav>
     </header>
     <section id="map">
@@ -104,6 +104,6 @@ const captions = {
         <a href={s.url}>{s.title} ↗</a><small>{s.publisher} · <a href={'/evidence/#'+s.id}>Evidence notes</a></small>
       </li>)}</ol>
     </section>
-    <a class="next" href={path('esterification')}><span class="mono">Continue reading</span>What changes at carbon 17 during esterification? →</a>
+    <a class="next" href={esterAtlas.path}><span class="mono">Next atlas</span>Compare four testosterone esters →</a>
   </article>
 </Base>

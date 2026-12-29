@@ -1,0 +1,113 @@
+---
+import Base from '../../layouts/Base.astro';
+import Skeleton from '../../components/Skeleton.astro';
+import { atlas, esterAtlas, publication, path, subscript } from '../../lib/publication';
+import '../../styles/atlas.css';
+import '../../styles/esters.css';
+
+const { records } = await publication();
+const refs = esterAtlas.refs.map(id => ({ id, ...records.get(id)! }));
+const parent = records.get('identity')!.molecule!;
+const forms = [
+  { id: 'identity', name: 'Testosterone', chain: 0, cyclic: false, group: 'Free 17β alcohol',
+    note: 'The oxygen at carbon 17 carries a hydrogen. This unesterified molecule provides the reference mass for every comparison below.' },
+  { id: 'propionate', name: 'Propionate', chain: 3, cyclic: false, group: 'Propanoyl group',
+    note: 'Count the carbon double-bonded to oxygen, then two more carbons. This is the shortest chain in the comparison.' },
+  { id: 'enanthate', name: 'Enanthate', chain: 7, cyclic: false, group: 'Heptanoyl group',
+    note: 'Seven carbons form a straight chain, including the carbonyl carbon. Enanthate and heptanoate name the same ester here.' },
+  { id: 'cypionate', name: 'Cypionate', chain: 3, cyclic: true, group: '3-Cyclopentylpropanoyl group',
+    note: 'A three-carbon chain connects to a five-carbon ring. Compared with enanthate, the ester has one more carbon and the same number of hydrogens.' },
+  { id: 'undecanoate-structure', name: 'Undecanoate', chain: 11, cyclic: false, group: 'Undecanoyl group',
+    note: 'The carbonyl carbon and ten further carbons form the longest chain shown. The four rings of testosterone remain unchanged.' },
+].map(form => {
+  const record = records.get(form.id)!;
+  const data = record.molecule;
+  if (!data) throw Error('Missing ester chemistry for '+form.id);
+  const count = form.chain + (form.cyclic ? 5 : 0);
+  const expected = count === 0 ? 'C19H28O2' : `C${19+count}H${28+2*count-2-(form.cyclic ? 2 : 0)}O3`;
+  if (data.formula !== expected) throw Error('Drawing differs from formula for '+form.id);
+  return { ...form, ...data, url:record.url, publisher:record.publisher, count,
+    percent:(100*parent.mass/data.mass).toFixed(1) };
+});
+const example = forms.find(f=>f.id==='cypionate')!;
+---
+<Base title={esterAtlas.title} published="2026-12-29" references={refs.map(r=>r.url)}
+  description="Compare testosterone propionate, enanthate, cypionate and undecanoate at carbon 17. Explore structures, average molecular masses and theoretical testosterone fractions.">
+  <article class="atlas esters">
+    <header>
+      <p class="tag">Pharmaceutical chemistry</p>
+      <h1>Esterification atlas</h1>
+      <p class="lead">Testosterone has an alcohol at carbon 17. Replace the hydrogen on that oxygen with an acyl group and the result is a different compound. The four steroid rings stay in place.</p>
+      <nav aria-label="Atlas sections">
+        <a href="#structures">Structures</a><a href="#mass">Mass fractions</a><a href="#hydrolysis">Hydrolysis</a><a href="#references">Sources</a>
+        <a href={atlas.path}>Molecular identity atlas →</a>
+      </nav>
+    </header>
+    <section id="structures">
+      <div class="plate-head"><h2>What changes at C17?</h2><p id="choose">Select a structure to compare the attached groups.</p></div>
+      <div class="selector" role="radiogroup" aria-label="Molecule" aria-describedby="choose">
+        {forms.map(form => <Fragment>
+          <label>
+            <input type="radio" name="form" value={form.id} checked={form.id==='cypionate'} aria-describedby={'caption-'+form.id} />
+            <span>{form.name}</span>
+          </label>
+          <div class="sheet" data-form={form.id}>
+            <div class="structure-field">
+              <Skeleton annotated={false} ester={form.count ? form : undefined} />
+              <div class="drawing-key"><i aria-hidden="true"></i>{form.count ? 'Acyl group · '+form.count+' carbons' : 'Unesterified · no acyl group'}</div>
+            </div>
+            <div class="readout" id={'caption-'+form.id}>
+              <div class="mono">{form.count ? 'Testosterone '+form.name.toLowerCase() : 'Testosterone'}</div>
+              <strong>{subscript(form.formula)}</strong>
+              <h3>{form.group}</h3>
+              <p>{form.note}</p>
+              <a href={'#ref-'+form.id}>{form.publisher} ↓</a>
+            </div>
+          </div>
+        </Fragment>)}
+      </div>
+      <p class="source-line">The solid wedge at C17 marks the β orientation. In each ester, the highlighted group begins with a carbon double-bonded to oxygen. <a href={atlas.path+'#map'}>Locate C17 on the numbered structure</a>.</p>
+    </section>
+    <section id="mass">
+      <p class="tag">Composition</p>
+      <h2>How much of the mass represents testosterone?</h2>
+      <p class="context">One molecule of each ester can release one molecule of testosterone. A heavier attached group increases the mass of the intact ester, so the parent hormone accounts for a smaller fraction.</p>
+      <p class="limit">These are theoretical mass ratios. They do not measure bioavailability, predict duration of action or establish equivalent doses.</p>
+      <div class="matrix">
+        <div class="heading mono" aria-hidden="true"><span>Compound</span><span>Formula</span><span>Average mass</span><span>Testosterone fraction</span></div>
+        {forms.map(form=><div class="mass-row" data-record={form.id}>
+          <a href={form.url} title={'Open '+form.publisher}>{form.name} ↗</a>
+          <span><small>Formula</small>{subscript(form.formula)}</span>
+          <span><small>Average mass</small>{form.mass.toFixed(3)} Da</span>
+          <span class="fraction"><small>Testosterone fraction</small><span class="track" aria-hidden="true"><i style={'width:'+form.percent+'%'}></i></span><b>{form.percent}%</b></span>
+        </div>)}
+      </div>
+      <details class="method">
+        <summary>Calculation and molecular identifiers</summary>
+        <p>Divide the average mass of testosterone by the average mass of the intact ester, then multiply by 100. For testosterone cypionate, the calculation is</p>
+        <p class="equation">{parent.mass.toFixed(3)} ÷ {example.mass.toFixed(3)} × 100 ≈ {example.percent}%</p>
+        <p>The reference row is unesterified testosterone. We calculate all masses from molecular formulas with the same <a href="#ref-atomic-weights">abridged atomic weights</a> for C (12.011), H (1.0080) and O (15.999). Displayed decimals give a consistent calculation across sources. Natural isotopic composition can vary.</p>
+        <dl>{forms.map(f=><div><dt>{f.name} · InChIKey</dt><dd><a href={f.url}>{f.key} ↗</a></dd></div>)}</dl>
+      </details>
+    </section>
+    <section id="hydrolysis">
+      <p class="tag">Prodrug chemistry</p>
+      <h2>How the alcohol returns</h2>
+      <p class="context"><a href="#ref-hydrolysis">Hydrolysis</a> uses water to split the ester bond. The oxygen at C17 regains a hydrogen. The attached group becomes the corresponding carboxylic acid.</p>
+      <figure class="reaction">
+        <div><span>Testosterone ester</span>T–O–C(=O)–R</div><b>+</b><div><span>Water</span>H₂O</div>
+        <b class="yields" aria-label="yields">→</b>
+        <div><span>Testosterone</span>T–OH</div><b>+</b><div><span>Carboxylic acid</span>R–C(=O)–OH</div>
+      </figure>
+      <p class="source-line">T stands for the steroid portion up to carbon 17. R represents the rest of the acid chain beyond its carbonyl carbon.</p>
+      <p class="context">For <a href="#ref-undecanoate">injectable testosterone undecanoate</a>, the label describes absorption from oil and cleavage by tissue esterases. The mass calculation above says nothing about the speed of either process. Establishing <a href="#ref-equivalence">bioequivalence</a> requires evidence about the products being compared.</p>
+    </section>
+    <section id="references">
+      <h2>Sources</h2>
+      <ol class="refs">{refs.map(s=><li id={'ref-'+s.id}>
+        <a href={s.url}>{s.title} ↗</a><small>{s.publisher} · <a href={'/evidence/#'+s.id}>Evidence notes</a></small>
+      </li>)}</ol>
+    </section>
+    <a class="next" href={path('delivery')}><span class="mono">Continue reading</span>Delivery and exposure →</a>
+  </article>
+</Base>
