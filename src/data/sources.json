@@ -1,0 +1,119 @@
+[
+  {
+    "id": "identity",
+    "kind": "Chemical record",
+    "publisher": "ChEBI · 17347",
+    "title": "Testosterone",
+    "url": "https://www.ebi.ac.uk/chebi/CHEBI:17347",
+    "scope": "Structure, formula, stereochemistry and human metabolite status. A chemical record cannot predict exposure.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "leydig",
+    "kind": "Review",
+    "publisher": "Endotext · NCBI Bookshelf",
+    "title": "Endocrinology of the Testis and Spermatogenesis",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK279031/",
+    "scope": "Adult Leydig cell steroidogenesis. This chapter focuses on testicular physiology.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "feedback",
+    "kind": "Review",
+    "publisher": "Endotext · NCBI Bookshelf",
+    "title": "Androgen Physiology: Receptor and Metabolic Disorders",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK279028/",
+    "scope": "Hormonal feedback and androgen metabolism. Individual concentrations vary.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "cypionate",
+    "kind": "Chemical record",
+    "publisher": "ChEBI · 9463",
+    "title": "Testosterone cypionate",
+    "url": "https://www.ebi.ac.uk/chebi/CHEBI:9463",
+    "scope": "Ester structure and molecular formula. The record describes a substance independently of its vehicle.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "undecanoate",
+    "kind": "Product label",
+    "publisher": "DailyMed · AVEED",
+    "title": "Testosterone undecanoate injection",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f80f025b-17d8-40af-8739-20ce07902045",
+    "scope": "Sections 11 and 12.3 describe this specific intramuscular oil formulation and ester cleavage.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "gel",
+    "kind": "Product label",
+    "publisher": "DailyMed · Testosterone gel 1%",
+    "title": "Testosterone gel for topical use",
+    "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=68b2375d-0365-4797-bc3d-63531c9f42fd",
+    "scope": "Sections 11 and 12.3 describe the active ingredient and skin reservoir for this formulation.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "depot",
+    "kind": "Product label",
+    "publisher": "DailyMed · Testosterone cypionate",
+    "title": "Testosterone cypionate injection",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=40a332e3-9c64-4595-91c3-dfef24f3d3bb",
+    "scope": "Clinical pharmacology describes absorption from oil after intramuscular injection.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "study",
+    "kind": "Human study",
+    "publisher": "Swerdloff et al. · JCEM · 2000",
+    "title": "Long-term pharmacokinetics of transdermal testosterone gel in hypogonadal men",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11134099/",
+    "scope": "227 men with hypogonadism. The comparison covered two gel regimens and a patch over 180 days. It did not test injections.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "report",
+    "kind": "Review",
+    "publisher": "National Academies · 2020",
+    "title": "The Clinical Utility of Compounded Bioidentical Hormone Therapy",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK562877/",
+    "scope": "Consensus review of multiple hormones. Its conclusions address the body of evidence available in 2020.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "compounding",
+    "kind": "Regulatory guidance",
+    "publisher": "FDA · United States",
+    "title": "Compounding and the FDA",
+    "url": "https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers",
+    "scope": "U.S. approval status and circumstances in which a patient may need compounding.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "equivalence",
+    "kind": "Regulatory guidance",
+    "publisher": "FDA · United States",
+    "title": "Orange Book Preface",
+    "url": "https://www.fda.gov/drugs/development-approval-process-drugs/orange-book-preface",
+    "scope": "Definitions of bioavailability, bioequivalence and therapeutic equivalence in the U.S. regulatory framework.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "extract",
+    "kind": "Historical record",
+    "publisher": "Nature · 1935",
+    "title": "Differences between Male Hormone Extracts from Urine and from Testes",
+    "url": "https://www.nature.com/articles/135184a0",
+    "scope": "A contemporary account of the uncertainty over the identity of early extracts.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "discovery",
+    "kind": "Review",
+    "publisher": "European Journal of Endocrinology · 2019",
+    "title": "The history of discovery, synthesis and development of testosterone for clinical use",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30959485/",
+    "scope": "A retrospective history of isolation, synthesis and the development of pharmaceutical delivery.",
+    "checked": "2026-12-29"
+  }
+]

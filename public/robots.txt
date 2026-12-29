@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://1testosterone.com/sitemap-index.xml

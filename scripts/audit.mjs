@@ -1,0 +1,122 @@
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { extname } from 'node:path';
+import { once } from 'node:events';
+import { chromium } from 'playwright';
+import axe from 'axe-core';
+
+const read = path => readFileSync(path, 'utf8');
+const chapters = JSON.parse(read('src/data/chapters.json'));
+const sources = JSON.parse(read('src/data/sources.json'));
+for (const list of [chapters, sources]) {
+  assert.equal(new Set(list.map(x => x.id)).size, list.length, 'Duplicate record identifier');
+}
+const { atoms, bonds } = JSON.parse(read('src/structure.json'));
+assert.equal(atoms.length, 49);
+const valence = Array(49).fill(0);
+for (const [a,b,n=1] of bonds) {
+  valence[a-1] += n;
+  valence[b-1] += n;
+}
+assert.deepEqual(valence, [...Array(19).fill(4),2,2,...Array(28).fill(1)]);
+assert.deepEqual(bonds.filter(b => b[2] === 2), [[4,5,2],[3,20,2]]);
+
+const files = new Map();
+for (const file of readdirSync('dist', { recursive: true, withFileTypes: true })) {
+  if (!file.isFile()) continue;
+  const filename = file.parentPath + '/' + file.name;
+  const url = filename.replaceAll('\\','/').replace(/^dist/,'').replace(/index\.html$/, '');
+  files.set(url, filename);
+}
+const pages = [...files.keys()].filter(p => p.endsWith('/') || p.endsWith('.html'));
+const prod = 'https://1testosterone.com';
+assert.equal(pages.length, chapters.length + 4);
+for (const p of pages.filter(p=>p !== '/404.html')) {
+  assert.ok(read('dist/sitemap-0.xml').includes('<loc>'+prod+p+'</loc>'), 'Missing sitemap URL '+p);
+}
+for (const c of chapters) assert.ok(read('dist/rss.xml').includes(prod+'/chapters/'+c.id+'/'));
+for (const text of [read('dist/index.html'), read('dist/rss.xml'),read('dist/sitemap-0.xml')]) {
+  assert.doesNotMatch(text, /dihydroboldenone|\bDHB\b|1-testosterone/i);
+}
+
+const types = { '.css':'text/css', '.js':'text/javascript', '.html':'text/html; charset=utf-8',
+  '.woff2':'font/woff2', '.xml':'application/xml', '.svg':'image/svg+xml' };
+const server = createServer((req,res) => {
+  const file = files.get(new URL(req.url,'http://localhost').pathname);
+  if (!file) return res.writeHead(404).end();
+  res.writeHead(200, {'Content-Type':types[extname(file)] || 'text/plain'});
+  res.end(readFileSync(file));
+});
+const browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL || undefined});
+try {
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const origin = 'http://127.0.0.1:'+server.address().port;
+  const page = await browser.newPage();
+  const errors = [], ids = new Map(), links = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('response', r => { if (!r.ok()) errors.push(r.status()+' '+r.url()); });
+  await page.route('**/*', route => {
+    if (route.request().url().startsWith(origin + '/')) return route.continue();
+    errors.push('External request '+route.request().url());
+    return route.abort();
+  });
+  for (const p of pages) {
+    await page.goto(origin+p);
+    const info = await page.evaluate(() => ({
+      ids: [...document.querySelectorAll('[id]')].map(n=>n.id),
+      hrefs: [...document.links].map(a=>a.href),
+      canonical: document.querySelector('link[rel=canonical]')?.href,
+      schema: JSON.parse(document.querySelector('[type="application/ld+json"]')?.textContent || 'null'),
+      citations: [...document.querySelectorAll('.cite')].map(a=>a.hash.slice(5)),
+      refs: [...document.querySelectorAll('.refs li > a')].map(a=>a.href),
+    }));
+    assert.equal(new Set(info.ids).size, info.ids.length, 'Duplicate id '+p);
+    ids.set(p, new Set(info.ids));
+    links.push(...info.hrefs.map(href=>[p,new URL(href)]));
+    if (p !== '/404.html') {
+      assert.equal(info.canonical,prod+p);
+      assert.equal(info.schema.url,prod+p);
+    }
+    const chapter = chapters.find(c=>p==='/chapters/'+c.id+'/');
+    if (chapter) {
+      const refs = chapter.sections.flatMap(s=>s.refs);
+      assert.deepEqual(info.citations, refs);
+      assert.deepEqual(info.refs,[...new Set(refs)].map(id=>sources.find(s=>s.id===id).url));
+      assert.deepEqual(info.schema.citation,info.refs);
+    }
+    await page.addScriptTag({ content: axe.source });
+    for (const [width,colorScheme] of [[1440,'light'],[375,'dark'],[320,'light']]) {
+      await page.emulateMedia({colorScheme});
+      await page.setViewportSize({width, height:900});
+      await page.evaluate(()=>document.fonts.ready);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), 'Overflow '+p+' '+width);
+      if (width === 320) continue;
+      const violations = await page.evaluate(async () => (await window.axe.run(document,{
+        runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}
+      })).violations.map(v=>[v.id,v.nodes.map(n=>[n.target,n.failureSummary])]));
+      if (violations.length) errors.push([p,width,violations]);
+    }
+    if (await page.locator('.plate').count()) {
+      await page.locator('input[value=model]').check();
+      assert.ok(await page.locator('.projection').isVisible());
+      await page.keyboard.press('ArrowLeft');
+      assert.ok(await page.locator('.structure').isVisible());
+    }
+  }
+  for (const [p,u] of links) {
+    if (u.origin !== origin) { assert.equal(u.protocol,'https:'); continue; }
+    assert.ok(files.has(u.pathname),p+' → '+u.pathname);
+    if (u.hash) assert.ok(ids.get(u.pathname)?.has(decodeURIComponent(u.hash.slice(1))),p+' → '+u.href);
+  }
+  await page.goto(origin+'/');
+  await page.locator('#theme').click();
+  await page.reload();
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  assert.deepEqual(errors, []);
+  console.log(pages.length+' pages, '+links.length+' links, '+sources.length+' source records. Checks passed.');
+} finally {
+  await browser.close();
+  server.close();
+}
