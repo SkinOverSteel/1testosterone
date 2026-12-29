@@ -1,10 +1,11 @@
 ---
 interface Props {
   compact?: boolean;
+  ester?: { name: string; chain: number; cyclic: boolean };
   annotated?: boolean;
   compound?: 'identity' | 'precursor' | 'dht' | 'estradiol';
 }
-const { compact = false, annotated = true, compound = 'identity' } = Astro.props;
+const { ester, compact = false, annotated = true, compound = 'identity' } = Astro.props;
 const description = {
   identity: 'Testosterone. Four fused rings with a carbon 3 ketone, a carbon 4 to 5 double bond, and a 17 beta hydroxyl group.',
   precursor: 'Androstenedione. Ketones at carbons 3 and 17 and a carbon 4 to 5 double bond.',
@@ -14,9 +15,13 @@ const description = {
 const keto17 = compound === 'precursor';
 const aromatic = compound === 'estradiol';
 const reduced = compound === 'dht';
-const annotations = !compact && annotated && compound === 'identity';
+// Chain length includes the acyl carbon. A cyclopentyl ring adds five more carbons.
+const chain = Array.from({ length: ester?.chain ?? 0 }, (_, i) =>
+  [520 + 52*i, i % 2 === 0 ? 72 : 42].join(',')).join(' ');
+const annotations = !ester && !compact && annotated && compound === 'identity';
 ---
-<svg viewBox="0 0 540 330" class="structure" role="img" aria-label={description[compound]}>
+<svg viewBox={ester ? '0 -56 1080 412' : '0 0 540 330'} class="structure" role="img"
+  aria-label={ester ? 'Testosterone '+ester.name+' with a 17 beta ester, '+(ester.cyclic ? 'a three-carbon chain ending in a five-carbon ring.' : 'a straight chain of '+ester.chain+' carbons including the carbonyl.') : description[compound]}>
   <g fill="none" stroke="currentColor" stroke-width={compact ? 9 : 3.4} stroke-linejoin="round">
     <path d="M104 254v-60l52-30 52 30v60l-52 30zM208 194l52-30 52 30v60l-52 30-52-30M260 164v-60l52-30 52 30v60l-52 30M364 104l57-18.5 35 48.5-35 48.5-57-18.5"/>
     {!reduced && <path data-bond="4=5" d="m156 274 43-25"/>}
@@ -28,7 +33,7 @@ const annotations = !compact && annotated && compound === 'identity';
   <g fill="currentColor">
     {!aromatic && <path data-carbon="19" d="M208 196l-6-62h12z"/>}
     <path d="M364 106l-6-62h12z"/>
-    {!keto17 && <path data-bond="17-OH" d="M421 87l27-37 8 9z"/>}
+    {!keto17 && <path data-bond={ester ? '17-O' : '17-OH'} d="M421 87l27-37 8 9z"/>}
     {!compact && <>
       <path d="M312 196l-5-33h10z"/>
       {[0,1,2,3,4,5].map(i => <path stroke="currentColor" stroke-width="2.8" d={`M${259-i} ${169+5*i}h${2+2*i} M${363-i} ${169+5*i}h${2+2*i}`}/>)}
@@ -41,8 +46,15 @@ const annotations = !compact && annotated && compound === 'identity';
   </g>
   <g fill="var(--accent)" font-size="30" font-weight="600">
     <text x="58" y="296" text-anchor="end">{aromatic ? 'HO' : 'O'}</text>
-    <text x="457" y="53">{keto17 ? 'O' : 'OH'}</text>
+    <text x="457" y="53">{keto17 || ester ? 'O' : 'OH'}</text>
   </g>
+  {ester && <g class="acyl" fill="none" stroke="var(--accent)" stroke-width="4.2" stroke-linejoin="round">
+    <path data-bond="ester" d="M483 51 520 72"/>
+    <path data-bond="carbonyl" d="M515 69v46m10-46v46"/>
+    <text x="520" y="144" font-size="30" font-weight="600" text-anchor="middle" fill="var(--accent)" stroke="none">O</text>
+    <polyline points={chain}/>
+    {ester.cyclic && <path data-ring="cyclopentyl" d="M624 72 676 42m0 0 6.3-59.7 58.7-12.5 30 52-40.1 44.6Z"/>}
+  </g>}
   {annotations && <g class="labels" fill="var(--accent)" font-size="14">
     <path fill="none" stroke="currentColor" stroke-width="1" d="M46 262V137l18-18h65M478 65v134l-21 21h-34M181 275v27l14 12h58"/>
     <text x="64" y="109">3-KETONE</text><text x="423" y="242">17β-OH</text><text x="201" y="304">Δ⁴ BOND</text>

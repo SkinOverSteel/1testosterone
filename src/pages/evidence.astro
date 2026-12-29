@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { publication, path, date, citations, atlas } from '../lib/publication';
+import { publication, path, date, citations, atlases } from '../lib/publication';
 const { chapters, sources } = await publication();
 const kinds = [...new Set(sources.map(s=>s.data.kind))];
 ---
@@ -20,7 +20,7 @@ const kinds = [...new Set(sources.map(s=>s.data.kind))];
           <h3><a href={s.url}>{s.title} ↗</a></h3>
           <p>{s.scope}</p>
           <div class="used">Cited in {chapters.filter(c=>citations(c).includes(id)).map(c=><a href={path(c.id)+'#ref-'+id}>{c.data.title}</a>)}
-            {atlas.refs.includes(id) && <a href={atlas.path+'#ref-'+id}>{atlas.title}</a>}
+            {atlases.filter(entry=>entry.refs.includes(id)).map(entry=><a href={entry.path+'#ref-'+id}>{entry.title}</a>)}
           </div>
           <small>Checked {date(s.checked)}</small>
         </article>)}

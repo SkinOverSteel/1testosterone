@@ -17,7 +17,7 @@ const chapters = defineCollection({
 const sources = defineCollection({
   loader: file('src/data/sources.json'),
   schema: z.object({
-    kind: z.enum(['Chemical record', 'Chemical standard', 'Product label', 'Human study', 'Review', 'Regulatory guidance', 'Historical record']),
+    kind: z.enum(['Chemical record', 'Chemical standard', 'Textbook', 'Product label', 'Human study', 'Review', 'Regulatory guidance', 'Historical record']),
     publisher: text, title: text, url: z.url({ protocol: /^https$/ }),
     scope: text, checked: z.iso.date(),
     molecule: z.object({

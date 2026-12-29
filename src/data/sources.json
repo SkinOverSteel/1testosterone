@@ -38,7 +38,12 @@
     "title": "Testosterone cypionate",
     "url": "https://www.ebi.ac.uk/chebi/CHEBI:9463",
     "scope": "Ester structure and molecular formula. The record describes a substance independently of its vehicle.",
-    "checked": "2026-12-29"
+    "checked": "2026-12-29",
+    "molecule": {
+      "formula": "C27H40O3",
+      "mass": 412.614,
+      "key": "HPFVBGJFAYZEBE-ZLQWOROUSA-N"
+    }
   },
   {
     "id": "undecanoate",
@@ -179,6 +184,66 @@
     "title": "The Molecular Biology, Biochemistry, and Physiology of Human Steroidogenesis and Its Disorders",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3365799/",
     "scope": "Figure 14 maps gonadal steroid synthesis. The atlas follows the human Leydig cell branch through androstenedione. A parallel route through androstenediol also exists.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "propionate",
+    "kind": "Chemical record",
+    "title": "Testosterone propionate",
+    "publisher": "PubChem · 5995",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5995",
+    "scope": "The propanoate group includes the carbonyl carbon and two more carbons.",
+    "checked": "2026-12-29",
+    "molecule": {
+      "formula": "C22H32O3",
+      "mass": 344.495,
+      "key": "PDMMFKSKQVNJMI-BLQWBTBKSA-N"
+    }
+  },
+  {
+    "id": "enanthate",
+    "kind": "Chemical record",
+    "title": "Testosterone enanthate",
+    "publisher": "PubChem · 9416",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/9416",
+    "scope": "The heptanoate group is a straight chain of seven carbons including the carbonyl carbon.",
+    "checked": "2026-12-29",
+    "molecule": {
+      "formula": "C26H40O3",
+      "mass": 400.603,
+      "key": "VOCBWIIFXDYGNZ-IXKNJLPQSA-N"
+    }
+  },
+  {
+    "id": "undecanoate-structure",
+    "kind": "Chemical record",
+    "title": "Testosterone undecanoate",
+    "publisher": "ChEBI · 135741",
+    "url": "https://www.ebi.ac.uk/chebi/CHEBI:135741",
+    "scope": "Chemical structure of the 11-carbon undecanoate ester. Formulations containing this ester have separate product records.",
+    "checked": "2026-12-29",
+    "molecule": {
+      "formula": "C30H48O3",
+      "mass": 456.711,
+      "key": "UDSFVOAUHKGBEK-CNQKSJKFSA-N"
+    }
+  },
+  {
+    "id": "atomic-weights",
+    "kind": "Chemical standard",
+    "publisher": "CIAAW · IUPAC",
+    "title": "Abridged standard atomic weights",
+    "url": "https://ciaaw.org/abridged-atomic-weights.htm",
+    "scope": "Reference values for carbon, hydrogen and oxygen used to calculate average molecular masses. Natural isotopic variation limits their precision.",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "hydrolysis",
+    "kind": "Textbook",
+    "title": "Chemistry of Esters",
+    "publisher": "OpenStax · Organic Chemistry · 21.6",
+    "url": "https://openstax.org/books/organic-chemistry/pages/21-6-chemistry-of-esters",
+    "scope": "Hydrolysis of a carboxylic ester yields an alcohol and a carboxylic acid. Conversion rates for individual formulations require separate evidence.",
     "checked": "2026-12-29"
   }
 ]
