@@ -1,8 +1,74 @@
 ---
 import Base from '../layouts/Base.astro';
+import { atlas } from '../lib/publication';
+import Skeleton from '../components/Skeleton.astro';
 ---
-<Base title="Page unavailable" description="Return to the One Testosterone chapter index." missing>
-  <div class="intro"><p class="tag">404</p><h1>Page unavailable</h1>
-    <a class="button" href="/#chapters">Browse chapters →</a>
-  </div>
+<Base title="Page not found" description="Find a chapter or explore the molecular identity atlas at One Testosterone." missing>
+  <section class="missing" aria-labelledby="missing-title">
+    <div>
+      <p class="tag">Error 404</p>
+      <h1 id="missing-title">Page not found.</h1>
+      <p class="thesis">This link may be out of date. Try the chapter index or the molecular atlas.</p>
+      <div class="actions">
+        <a class="button" href="/#chapters">Browse chapters <span aria-hidden="true">→</span></a>
+        <a class="under" href={atlas.path}>Molecular atlas</a>
+      </div>
+    </div>
+    <div class="drawing" aria-hidden="true">
+      <span>4</span>
+      <div class="lens"><Skeleton annotated={false} /></div>
+      <span>4</span>
+    </div>
+  </section>
 </Base>
+
+<style>
+  .missing {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+    align-items: center;
+    padding-top: var(--block);
+    min-height: 58svh;
+  }
+  h1 { font-size: clamp(2.65rem, 5.4vw, 5rem); margin: 1.6rem 0 1.3rem }
+  .thesis { max-width: 37ch; text-wrap: pretty }
+  .drawing {
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 0;
+    aspect-ratio: 1.72;
+    font: 700 1rem/1 var(--sans);
+  }
+  .drawing > span { font-size: 51cqw; letter-spacing: -.045em; padding-right: .045em }
+  .lens {
+    width: 39%;
+    flex: none;
+    aspect-ratio: 1;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    background: var(--tint);
+    position: relative;
+  }
+  .lens::before, .lens::after {
+    content: '';
+    position: absolute;
+    width: 1px;
+    height: 4cqw;
+    background: currentColor;
+  }
+  .lens::before { top: -2cqw }
+  .lens::after { bottom: -2cqw }
+  .lens :global(svg) { width: 94%; height: auto }
+  @media (max-width: 800px) {
+    .missing { grid-template-columns: 1fr; gap: 2rem; min-height: 0 }
+    h1 { font-size: clamp(2.45rem, 11vw, 4.5rem) }
+    .drawing { width: min(100%, 29rem); justify-self: center }
+  }
+</style>
