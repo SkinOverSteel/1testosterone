@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { publication, path, date, citations } from '../lib/publication';
+const { chapters, sources } = await publication();
+const kinds = [...new Set(sources.map(s=>s.data.kind))];
+---
+<Base title="Evidence registry" description="Read the chemical records, product labels, human research and regulatory documents cited by One Testosterone.">
+  <div class="intro"><p class="tag">{sources.length} sources</p><h1>Evidence registry</h1>
+    <p class="lead">Follow a claim back to the record behind it. Each entry explains what the source covers and where we use it.</p>
+  </div>
+  <div class="columns">
+    <nav class="contents" aria-label="Source types"><strong class="mono">Evidence type</strong>
+      {kinds.map((kind,i)=><a href={'#type-'+i}>{kind}</a>)}
+    </nav>
+    <div class="registry">
+      {kinds.map((kind,i)=><section id={'type-'+i}>
+        <h2>{kind}</h2>
+        {sources.filter(s=>s.data.kind===kind).map(({id,data:s})=><article id={id}>
+          <div class="mono">{s.publisher}</div>
+          <h3><a href={s.url}>{s.title} ↗</a></h3>
+          <p>{s.scope}</p>
+          <div class="used">Cited in {chapters.filter(c=>citations(c).includes(id)).map(c=><a href={path(c.id)+'#ref-'+id}>{c.data.title}</a>)}</div>
+          <small>Checked {date(s.checked)}</small>
+        </article>)}
+      </section>)}
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,18 @@
+---
+import Skeleton from './Skeleton.astro';
+import Projection from './Projection.astro';
+---
+<figure class="plate">
+  <div class="drawing">
+    <div class="views" role="group" aria-label="Molecular view">
+      <label><input type="radio" name="view" value="structure" checked />Structure</label>
+      <label><input type="radio" name="view" value="model" />Model</label>
+    </div>
+    <Skeleton /><Projection />
+    <div class="key">C · graphite &nbsp; O · green &nbsp; H · white<br/>Illustrative geometry</div>
+  </div>
+  <figcaption>
+    <a href="/evidence/#identity"><span class="mono">Fig. 01</span> Testosterone</a>
+    <span class="mono">C₁₉H₂₈O₂</span>
+  </figcaption>
+</figure>
