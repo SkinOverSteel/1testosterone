@@ -57,13 +57,25 @@ try {
   const errors = [], ids = new Map(), links = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('response', r => { if (!r.ok()) errors.push(r.status()+' '+r.url()); });
+  // Stub only Vercel's loader. The actual Astro integration must queue the pageview.
+  let analyticsRequests = 0;
   await page.route('**/*', route => {
+    if (route.request().url() === origin + '/_vercel/insights/script.js') {
+      analyticsRequests++;
+      return route.fulfill({ contentType: 'application/javascript', body: '' });
+    }
     if (route.request().url().startsWith(origin + '/')) return route.continue();
     errors.push('External request '+route.request().url());
     return route.abort();
   });
   for (const p of pages) {
+    analyticsRequests = 0;
     await page.goto(origin+p);
+    const track = process.env.VERCEL_ENV === 'production' && p !== '/404.html';
+    assert.equal(analyticsRequests, Number(track), 'Analytics loader count on '+p);
+    const views = await page.evaluate(() => (window.vaq || [])
+      .filter(([event]) => event === 'pageview').map(([,data]) => data.path));
+    assert.deepEqual(views, track ? [p] : [], 'Unexpected pageviews on '+p);
     const info = await page.evaluate(() => ({
       ids: [...document.querySelectorAll('[id]')].map(n=>n.id),
       hrefs: [...document.links].map(a=>a.href),
