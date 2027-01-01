@@ -17,7 +17,7 @@ const { title, description, published, references, missing } = Astro.props;
 const trackPage = import.meta.env.PROD && process.env.VERCEL_ENV === 'production' && !missing;
 const current = Astro.url.pathname;
 const canonical = new URL(current, Astro.site).href;
-const links = [['Chapters','/#chapters'],['Atlas',atlas.path],['Evidence','/evidence/'],['About','/about/']];
+const links = [['Chapters','/#chapters'],['Atlas',atlas.path],['Formulary','/formulary/'],['Evidence','/evidence/'],['About','/about/']];
 const publisher = { '@type': 'Organization', name: 'One Testosterone', url: Astro.site?.href };
 const schema = {
   '@context': 'https://schema.org',
