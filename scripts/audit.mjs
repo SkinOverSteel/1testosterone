@@ -136,6 +136,36 @@ try {
       assert.deepEqual(info.refs,[...new Set(refs)].map(id=>sources.find(s=>s.id===id).url));
       assert.deepEqual(info.schema.citation,info.refs);
     }
+    if (p === evidencePath) {
+      assert.equal(info.schema['@type'], 'CollectionPage');
+      const evidence = page.locator('.evidence-record');
+      assert.equal(await evidence.count(), sources.length, 'Every source must have one evidence record');
+      for (const source of sources) {
+        const record = page.locator('#'+source.id);
+        assert.equal(await record.count(), 1, 'Missing or duplicate evidence anchor '+source.id);
+        assert.equal(await record.locator('h3 a').getAttribute('href'), source.url);
+        assert.ok((await record.locator('.evidence-scope').innerText()).includes(source.scope));
+        assert.ok((await record.locator('.evidence-record-meta').innerText()).includes(source.publisher));
+        assert.ok((await record.locator('.evidence-record-foot').innerText()).includes(source.checked));
+        const expectedUse = [
+          ...chapters.filter(c=>c.sections.some(section=>section.refs.includes(source.id))).map(c=>c.title),
+          ...(source.id && ['identity','numbering','steroidogenesis','leydig','precursor','feedback','dht','estradiol','cypionate'].includes(source.id) ? ['Molecular identity atlas'] : []),
+          ...(source.id && ['identity','propionate','enanthate','cypionate','undecanoate-structure','atomic-weights','hydrolysis','undecanoate','equivalence'].includes(source.id) ? ['Esterification atlas'] : []),
+          ...(source.id && ['gel','undecanoate','oral-tu','lymph','oral-trial','equivalence'].includes(source.id) ? ['Pharmaceutical delivery explorer'] : []),
+        ];
+        const used = await record.locator('.evidence-used a').allTextContents();
+        assert.deepEqual(used, [...new Set(expectedUse)], 'Incorrect usage links for '+source.id);
+        for (const link of await record.locator('.evidence-used a').all()) {
+          const href = await link.getAttribute('href');
+          assert.ok(pages.includes(new URL(href, origin).pathname), 'Broken usage route '+href);
+        }
+      }
+      const expectedKinds = [...new Set(sources.map(s=>s.kind))].sort();
+      const actualKinds = await page.locator('.evidence-group-head > div > p').allTextContents();
+      assert.deepEqual([...actualKinds].sort(), expectedKinds);
+      assert.equal(await page.locator('.evidence-pathways .pathway-card').count(), chapters.length+3);
+      assert.ok((await page.locator('.evidence-principle').innerText()).includes('Chemical identity is not clinical performance'));
+    }
     if (p === deliveryPath) {
       const ids = [...routes, 'lymph', 'oral-trial', 'equivalence'];
       assert.deepEqual(info.refs, ids.map(id=>sources.find(s=>s.id===id).url));
