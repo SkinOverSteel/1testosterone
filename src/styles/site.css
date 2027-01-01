@@ -195,3 +195,108 @@ footer nav { gap: 1.65rem; font-size: .92rem }
   .plate, h2, h3 { break-inside: avoid }
   h2, h3 { break-after: avoid }
 }
+
+
+/* Heritage pharmaceutical identity — an original editorial interpretation,
+   not an imitation of any manufacturer's trade dress. */
+:root {
+  --paper: #f4f0e6;
+  --carbon: #1b3049;
+  --graphite: #35465a;
+  --steel: #8b8d8c;
+  --green: #60496f;
+  --oxide: #315f82;
+  --bg: light-dark(var(--paper), #101d2c);
+  --ink: light-dark(var(--carbon), #f1eee6);
+  --copy: light-dark(var(--graphite), #d1d7dc);
+  --accent: light-dark(var(--green), #c4b0d0);
+  --note: light-dark(var(--oxide), #9fc3dd);
+  --muted: light-dark(#68727b, #a9b5c0);
+  --line: color-mix(in srgb, var(--steel) 42%, var(--bg));
+  --tint: color-mix(in srgb, var(--accent) 8%, var(--bg));
+}
+:root[data-theme=dark] {
+  --bg: #101d2c;
+  --ink: #f1eee6;
+  --copy: #d1d7dc;
+  --accent: #c4b0d0;
+  --note: #9fc3dd;
+  --muted: #a9b5c0;
+  --line: color-mix(in srgb, #a9b5c0 30%, var(--bg));
+  --tint: color-mix(in srgb, var(--accent) 9%, var(--bg));
+}
+:root[data-theme=light] {
+  --bg: #f4f0e6;
+  --ink: #1b3049;
+  --copy: #35465a;
+  --accent: #60496f;
+  --note: #315f82;
+  --muted: #68727b;
+  --line: color-mix(in srgb, #8b8d8c 42%, var(--bg));
+  --tint: color-mix(in srgb, var(--accent) 8%, var(--bg));
+}
+body { background-image: linear-gradient(180deg, color-mix(in srgb, var(--accent) 3%, transparent), transparent 19rem) }
+.mast {
+  min-height: 6.15rem;
+  border-top: 5px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.brand { letter-spacing: .045em; font-size: 1.08rem; }
+.brand .mark { color: var(--bg); background: var(--ink); border: 1px solid var(--ink); }
+.mast nav { font-size: .88rem; letter-spacing: .015em; }
+.mast nav a[aria-current] { color: var(--accent); text-decoration-thickness: 2px; }
+.hero {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(4.2rem, 7vw, 7.4rem);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: clamp(5rem, 13vw, 11rem);
+  height: 3px;
+  background: var(--accent);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.025;
+}
+.hero h1 span { color: var(--accent); font-style: italic; }
+.tag { color: var(--note); }
+.tag::before { width: 2rem; height: 3px; }
+.thesis, .lead { font-family: var(--serif); }
+.button {
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  letter-spacing: .015em;
+}
+.button:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.under { border-bottom-color: var(--accent); }
+.drawing {
+  background-color: color-mix(in srgb, var(--accent) 3%, var(--bg));
+  border: 1px solid var(--line);
+  padding: 2.1rem .9rem 1.2rem;
+}
+.drawing::before, .drawing::after { color: var(--accent); }
+.views label:has(:checked) { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.plate figcaption { border-color: var(--line); }
+.plate figcaption .mono { color: var(--accent); }
+.section-head { border-bottom: 1px solid var(--line); padding-bottom: .85rem; }
+.section-head a { color: var(--note); }
+.chapters li { border-color: var(--line); }
+.chapters a { transition: background-color .16s ease; }
+.chapters .mono, .arrow { color: var(--note); }
+footer { border-color: var(--line); }
+footer .brand { font-size: .94rem; }
+footer .brand .mark { width: 1.6rem; height: 1.6rem; }
+@media (max-width: 700px) {
+  .mast { border-top-width: 4px; }
+  .brand { font-size: 1rem; }
+  .hero { padding-top: 3rem; }
+  .hero h1 { font-size: min(10vw, 4.65rem); }
+}
