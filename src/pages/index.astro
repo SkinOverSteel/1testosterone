@@ -15,7 +15,8 @@ const { chapters, sources } = await publication();
     </div>
     <Plate />
   </section>
-  <section class="formulary-feature" aria-labelledby="formulary-feature-title">\n    <div><p class="tag">Reference guide</p><h2 id="formulary-feature-title">The testosterone formulary</h2><p>Four formulation families, one careful distinction: chemical identity is not the same as pharmaceutical delivery.</p></div>\n    <a class="under" href="/formulary/">Explore the formulary <span aria-hidden="true">→</span></a>\n  </section>\n  <section id="chapters">
+  <section class="formulary-feature" aria-labelledby="formulary-feature-title">\n    <div><p class="tag">Reference guide</p><h2 id="formulary-feature-title">The testosterone formulary</h2><p>Four formulation families, one careful distinction: chemical identity is not the same as pharmaceutical delivery.</p></div>\n    <a class="under" href="/formulary/">Explore the formulary <span aria-hidden="true">→</span></a>\n  </section>\n  <section class="timeline-feature" aria-labelledby="timeline-feature-title"><div><p class="tag">Selected chronology</p><h2 id="timeline-feature-title">Formulation in time</h2><p>Five research milestones, read with their limits intact. Publication dates are not product-launch dates.</p></div><a class="under" href="/timeline/">Explore the timeline <span aria-hidden="true">→</span></a></section>
+  <section id="chapters">
     <div class="section-head"><h2>Chapters</h2><a href="/evidence/">{sources.length} sources <span aria-hidden="true">↗</span></a></div>
     <ol class="chapters">
       {chapters.map(({id,data})=><li><a href={path(id)}>
