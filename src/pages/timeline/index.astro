@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import { publication } from '../../lib/publication';
+import '../../styles/timeline.css';
+
+const { records } = await publication();
+const milestones = [
+  {
+    year: '1935', type: 'Historical record', title: 'The problem of identifying the hormone',
+    text: 'A contemporary Nature paper documents uncertainty around the identity of male-hormone extracts from urine and testes. Read alongside the later historical review, it places the emergence of testosterone as a defined substance in a period of active isolation and synthesis—not a single, tidy discovery moment.',
+    refs: ['extract', 'discovery'],
+    note: 'The paper is evidence of contemporary scientific debate; it is not, by itself, a complete account of isolation or synthesis.'
+  },
+  {
+    year: '1976', type: 'Human study', title: 'A route through intestinal lymph',
+    text: 'A tracer study reported orally administered testosterone undecanoate in lymph from four surgical patients. It provides evidence for a transport pathway, but does not quantify lymphatic uptake from modern capsule formulations.',
+    refs: ['lymph'],
+    note: 'A small mechanistic study is not a pharmacokinetic profile for a current commercial product.'
+  },
+  {
+    year: '2000', type: 'Human study', title: 'Long-term study of transdermal gel',
+    text: 'A 180-day study compared two testosterone-gel regimens with a patch. Its scope was topical delivery; it did not compare gel with injectable testosterone.',
+    refs: ['study'],
+    note: 'The comparator and study population define what can—and cannot—be concluded.'
+  },
+  {
+    year: '2019', type: 'Historical review', title: 'A retrospective history of clinical development',
+    text: 'A historical review traces the discovery, synthesis and development of testosterone for clinical use, connecting foundational chemistry with the later problem of pharmaceutical delivery.',
+    refs: ['discovery'],
+    note: 'A retrospective synthesis is useful context, but individual product approval dates require product-specific regulatory records.'
+  },
+  {
+    year: '2020', type: 'Human study', title: 'A modern oral-undecanoate comparison',
+    text: 'A randomized, open-label study compared an oral testosterone undecanoate formulation with a 2% topical solution. The trial measured defined outcomes under its own protocol; it did not establish interchangeability with every gel or injection.',
+    refs: ['oral-trial'],
+    note: 'The comparator was a 2% topical solution—not the 1% gel or an injectable depot.'
+  }
+];
+const source = id => records.get(id);
+---
+<Base title="The formulation timeline" description="A source-led chronology of key research on testosterone identity and pharmaceutical delivery, with explicit limits on what each milestone establishes.">
+  <article class="timeline-page">
+    <header class="timeline-head">
+      <p class="tag">Research chronology · 1935–2020</p>
+      <h1>Formulation<br/><em>in time.</em></h1>
+      <p class="lead">A history of testosterone delivery is not a straight line from one formulation to the next. It is a record of changing questions, different routes and evidence that answers only what each study set out to measure.</p>
+      <div class="timeline-meta"><span>SELECTED EVIDENCE MILESTONES</span><span>FIVE RECORDS · RESEARCH EDITION</span></div>
+    </header>
+
+    <section class="timeline-intro">
+      <p class="tag">How to read this chronology</p>
+      <div>
+        <h2>Dates belong to records, not assumptions.</h2>
+        <p>The year shown is the publication year of the cited historical record or study. It is not necessarily the date a formulation was invented, first marketed or approved. The sequence is intentionally selective: it follows evidence that is already documented in this publication’s source register.</p>
+      </div>
+    </section>
+
+    <ol class="evidence-timeline" aria-label="Selected testosterone research milestones">
+      {milestones.map((item, index) => <li class="timeline-item">
+        <div class="timeline-year"><span>{item.year}</span><small>{item.type}</small></div>
+        <div class="timeline-content">
+          <p class="timeline-index">RECORD {String(index + 1).padStart(2, '0')}</p>
+          <h2>{item.title}</h2>
+          <p>{item.text}</p>
+          <aside><strong>Scope note</strong><p>{item.note}</p></aside>
+          <div class="timeline-citations">Read the source {item.refs.map((id, i) => <span><a href={source(id).url}>{source(id).title} ↗</a>{i < item.refs.length - 1 ? ' · ' : ''}</span>)}</div>
+        </div>
+      </li>)}
+    </ol>
+
+    <section class="timeline-boundary">
+      <p class="tag">An honest boundary</p>
+      <h2>This is not a product-launch timeline.</h2>
+      <p>The available source register supports a chronology of selected scientific publications. It does not yet provide a complete, independently verified sequence of ester introduction, first commercial availability, regulatory approvals or market withdrawals. Those dates should be added only with product-specific historical and regulatory records—not inferred from a molecule’s structure or a later review.</p>
+      <div class="timeline-links"><a href="/formulary/">The testosterone formulary →</a><a href="/atlas/pharmaceutical-delivery/">Pharmaceutical delivery explorer →</a><a href="/evidence/">Evidence reading room →</a></div>
+    </section>
+  </article>
+</Base>
