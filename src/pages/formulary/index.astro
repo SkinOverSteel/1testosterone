@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import { publication } from '../../lib/publication';
+import '../../styles/formulary.css';
+
+const { records } = await publication();
+const ids = ['identity', 'gel', 'depot', 'cypionate', 'undecanoate', 'oral-tu', 'equivalence', 'study', 'discovery'];
+const refs = ids.map(id => ({ id, ...records.get(id)! }));
+const source = (id: string) => records.get(id)!;
+const entries = [
+  {
+    number: '01', family: 'Unesterified testosterone', name: 'Transdermal gel',
+    ingredient: 'Testosterone (free alcohol)', route: 'Applied to skin',
+    mechanism: 'The gel contains testosterone itself, not an ester that must first be cleaved. The product label describes a skin reservoir from which testosterone is absorbed over time.',
+    boundary: 'The vehicle, concentration, application instructions and measured exposure belong to the specific product label. A gel is not a generic stand-in for every transdermal preparation.',
+    refs: ['gel', 'identity']
+  },
+  {
+    number: '02', family: 'Esterified testosterone', name: 'Testosterone cypionate injection',
+    ingredient: 'Testosterone cypionate', route: 'Intramuscular oil formulation',
+    mechanism: 'The cypionate ester changes the chemical identity of the ingredient in the vial. The product label describes slow absorption of the ester from the oil after injection.',
+    boundary: 'The ester structure and the finished injectable product are different levels of description. Molecular mass alone does not predict a concentration-time profile.',
+    refs: ['cypionate', 'depot']
+  },
+  {
+    number: '03', family: 'Esterified testosterone', name: 'Testosterone undecanoate injection',
+    ingredient: 'Testosterone undecanoate', route: 'Intramuscular oil depot',
+    mechanism: 'The label describes release of the ester from the oil phase followed by enzymatic cleavage in tissue, which releases testosterone.',
+    boundary: 'The cited label describes one specified injectable product. Its pharmacokinetic details should not be transferred to oral undecanoate capsules.',
+    refs: ['undecanoate', 'equivalence']
+  },
+  {
+    number: '04', family: 'Esterified testosterone', name: 'Oral testosterone undecanoate',
+    ingredient: 'Testosterone undecanoate', route: 'Oral capsule',
+    mechanism: 'The oral product label describes absorption influenced by food and a pathway involving intestinal lymphatic transport. This is a product-specific formulation, not simply an injectable ester in capsule form.',
+    boundary: 'Food effects, study meals and exposure findings are specific to the product and study conditions reported. They do not establish interchangeability with an injection or topical product.',
+    refs: ['oral-tu', 'lymph', 'oral-trial']
+  }
+];
+---
+<Base title="The testosterone formulary" published="2027-01-01"
+  description="A sourced guide to testosterone formulations: unesterified gel, esterified injections and oral testosterone undecanoate. Chemistry, delivery and evidence boundaries.">
+  <article class="formulary">
+    <header class="formulary-head">
+      <p class="tag">A field guide to pharmaceutical form</p>
+      <h1>The testosterone<br/><em>formulary.</em></h1>
+      <p class="lead">One hormone. Different chemical forms, vehicles and routes. The name on the label is only the beginning of the explanation.</p>
+      <div class="formulary-rule"><span>FORM / ROUTE / EXPOSURE</span><span>RESEARCH EDITION · 01</span></div>
+    </header>
+
+    <section class="formulary-intro">
+      <div class="formulary-index"><span class="mono">READING KEY</span><span>01—04</span></div>
+      <div>
+        <h2>What belongs in a formulary?</h2>
+        <p>A formulation is more than a molecule. It includes the active ingredient, its physical preparation, the route by which it is administered and the product-specific evidence describing what happens next.</p>
+        <p>Unesterified testosterone and testosterone esters are not the same chemical substance. An ester can be cleaved to release testosterone, but that shared endpoint does not make every finished product equivalent.</p>
+      </div>
+    </section>
+
+    <section class="formulary-list" aria-label="Formulation entries">
+      {entries.map(entry => <section class="form-entry" id={'form-'+entry.number}>
+        <div class="form-number"><span>{entry.number}</span><small>{entry.family}</small></div>
+        <div class="form-main">
+          <h2>{entry.name}</h2>
+          <dl class="form-meta"><div><dt>Ingredient</dt><dd>{entry.ingredient}</dd></div><div><dt>Route / preparation</dt><dd>{entry.route}</dd></div></dl>
+          <div class="form-copy"><div><h3>How it is presented</h3><p>{entry.mechanism}</p></div><div><h3>Evidence boundary</h3><p>{entry.boundary}</p></div></div>
+          <p class="form-sources">Primary records {entry.refs.map((id,i)=><><a href={'#ref-'+id}>{source(id).publisher}</a>{i < entry.refs.length-1 ? ' · ' : ''}</>)}</p>
+        </div>
+      </section>)}
+    </section>
+
+    <section class="formulary-essay">
+      <p class="tag">The distinction that matters</p>
+      <h2>Same destination does not mean same journey.</h2>
+      <p>Testosterone cypionate and testosterone undecanoate are esterified compounds. Their chemical structures identify the ester; their product labels describe particular preparations and routes. Oral undecanoate and injectable undecanoate therefore require separate descriptions even though they share an ester name.</p>
+      <p>Likewise, a study comparing a topical preparation with an oral product answers only the question its protocol measured. It cannot automatically stand in for a comparison with a different gel, an injectable depot or another product that was not studied.</p>
+      <p class="formulary-callout">Identity is chemistry. Delivery is pharmacology. Equivalence requires evidence.</p>
+    </section>
+
+    <section class="formulary-sources" id="sources">
+      <div><p class="tag">Source apparatus</p><h2>Read the records.</h2><p>Each entry is anchored to the existing source register. The records describe chemistry, labels, clinical observations or regulatory definitions within their stated scope.</p></div>
+      <ol>{refs.map(s=><li id={'ref-'+s.id}><a href={s.url}>{s.title} ↗</a><small>{s.publisher} · <a href={'/evidence/#'+s.id}>Evidence note</a></small></li>)}</ol>
+    </section>
+    <nav class="formulary-next" aria-label="Continue reading"><a href="/atlas/pharmaceutical-delivery/"><span class="mono">Explore the mechanisms</span>Pharmaceutical delivery explorer →</a><a href="/evidence/"><span class="mono">Inspect the sources</span>Evidence reading room →</a></nav>
+  </article>
+</Base>
