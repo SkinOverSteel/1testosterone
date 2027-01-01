@@ -21,7 +21,7 @@ const links = [['Chapters','/#chapters'],['Atlas',atlas.path],['Evidence','/evid
 const publisher = { '@type': 'Organization', name: 'One Testosterone', url: Astro.site?.href };
 const schema = {
   '@context': 'https://schema.org',
-  '@type': published ? 'Article' : current === '/' ? 'WebSite' : current === '/evidence/' ? 'CollectionPage' : 'AboutPage',
+  '@type': published ? 'Article' : current === '/' ? 'WebSite' : current === '/evidence/' ? 'CollectionPage' : 'WebPage',
   name: current === '/' ? publisher.name : title, url: canonical, description, publisher, inLanguage: 'en',
   ...(published && { headline: title, author: publisher, datePublished: published, citation: references }),
 };
