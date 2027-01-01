@@ -146,7 +146,7 @@ try {
         assert.equal(await record.locator('h3 a').getAttribute('href'), source.url);
         assert.ok((await record.locator('.evidence-scope').innerText()).includes(source.scope));
         assert.ok((await record.locator('.evidence-record-meta').innerText()).includes(source.publisher));
-        assert.ok((await record.locator('.evidence-record-foot').innerText()).includes(source.checked));
+        assert.equal(await record.locator('.evidence-record-foot time').getAttribute('datetime'), source.checked);
         const expectedUse = [
           ...chapters.filter(c=>c.sections.some(section=>section.refs.includes(source.id))).map(c=>c.title),
           ...(source.id && ['identity','numbering','steroidogenesis','leydig','precursor','feedback','dht','estradiol','cypionate'].includes(source.id) ? ['Molecular identity atlas'] : []),
