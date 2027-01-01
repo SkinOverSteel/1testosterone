@@ -1,30 +1,88 @@
 ---
 import Base from '../layouts/Base.astro';
 import { publication, path, date, citations, atlases } from '../lib/publication';
+
 const { chapters, sources } = await publication();
-const kinds = [...new Set(sources.map(s=>s.data.kind))];
+const groups = [
+  { kind: 'Chemical record', label: 'Molecular databases', note: 'Structured records for identity, composition and stereochemistry.' },
+  { kind: 'Chemical standard', label: 'Chemical standards', note: 'Conventions and reference values used to describe or calculate chemical properties.' },
+  { kind: 'Product label', label: 'Product labeling', note: 'Product-specific prescribing information and formulation details.' },
+  { kind: 'Human study', label: 'Clinical research', note: 'Human investigations with a defined population, design and measured outcomes.' },
+  { kind: 'Review', label: 'Reviews & synthesis', note: 'Interpretive or consensus publications that assess a wider body of literature.' },
+  { kind: 'Regulatory guidance', label: 'Regulatory records', note: 'Official explanations of U.S. regulatory definitions and frameworks.' },
+  { kind: 'Historical record', label: 'Historical records', note: 'Contemporary documents and later historical accounts.' },
+  { kind: 'Textbook', label: 'Textbooks', note: 'Educational references for established chemical principles.' },
+];
+const grouped = groups.map(group => ({ ...group, entries: sources.filter(source => source.data.kind === group.kind) })).filter(group => group.entries.length);
+const usedIn = (id: string) => [
+  ...chapters.filter(chapter => citations(chapter).includes(id)).map(chapter => ({ title: chapter.data.title, href: path(chapter.id) })),
+  ...atlases.filter(entry => entry.refs.includes(id)).map(entry => ({ title: entry.title, href: entry.path })),
+];
 ---
-<Base title="Evidence registry" description="Read the chemical records, product labels, human research and regulatory documents cited by One Testosterone.">
-  <div class="intro"><p class="tag">{sources.length} sources</p><h1>Evidence registry</h1>
-    <p class="lead">Follow a claim back to the record behind it. Each entry explains what the source covers and where we use it.</p>
+<Base title="Evidence reading room" description="A source-first index of molecular records, product labels, human research and regulatory documents cited by One Testosterone.">
+  <div class="intro evidence-intro">
+    <p class="tag">Research edition · Source index</p>
+    <h1>Evidence reading room</h1>
+    <p class="lead">Every reference has a context. Follow the record, see where it is used, and keep the limits of the evidence in view.</p>
+    <div class="evidence-summary" aria-label="Registry summary">
+      <div><strong>{sources.length}</strong><span class="mono">Source records</span></div>
+      <div><strong>{grouped.length}</strong><span class="mono">Evidence classes</span></div>
+      <div><strong>{chapters.length + atlases.length}</strong><span class="mono">Reading pathways</span></div>
+    </div>
   </div>
-  <div class="columns">
-    <nav class="contents" aria-label="Source types"><strong class="mono">Evidence type</strong>
-      {kinds.map((kind,i)=><a href={'#type-'+i}>{kind}</a>)}
+
+  <div class="columns evidence-layout">
+    <nav class="contents evidence-index" aria-label="Evidence classes">
+      <strong class="mono">Browse the register</strong>
+      {grouped.map(group => <a href={'#type-'+group.kind.toLowerCase().replaceAll(' ','-')}>{group.label}<span>{group.entries.length.toString().padStart(2,'0')}</span></a>)}
+      <a class="atlas-link" href="/#chapters">All chapters ↗</a>
     </nav>
-    <div class="registry">
-      {kinds.map((kind,i)=><section id={'type-'+i}>
-        <h2>{kind}</h2>
-        {sources.filter(s=>s.data.kind===kind).map(({id,data:s})=><article id={id}>
-          <div class="mono">{s.publisher}</div>
-          <h3><a href={s.url}>{s.title} ↗</a></h3>
-          <p>{s.scope}</p>
-          <div class="used">Cited in {chapters.filter(c=>citations(c).includes(id)).map(c=><a href={path(c.id)+'#ref-'+id}>{c.data.title}</a>)}
-            {atlases.filter(entry=>entry.refs.includes(id)).map(entry=><a href={entry.path+'#ref-'+id}>{entry.title}</a>)}
+
+    <div class="registry evidence-registry">
+      <section class="evidence-principle">
+        <p class="tag">How to read an entry</p>
+        <p>A source can support a specific statement without answering every question around it. Chemical identity is not clinical performance; a product label is not a head-to-head trial; and a measured endpoint is not, by itself, proof of patient benefit.</p>
+      </section>
+
+      {grouped.map(group => <section class="evidence-group" id={'type-'+group.kind.toLowerCase().replaceAll(' ','-')}>
+        <div class="evidence-group-head">
+          <div><p class="mono">{group.kind}</p><h2>{group.label}</h2></div>
+          <span class="evidence-count">{group.entries.length.toString().padStart(2,'0')}</span>
+        </div>
+        <p class="evidence-description">{group.note}</p>
+        {group.entries.map(({ id, data: source }) => <article class="evidence-record" id={id}>
+          <div class="evidence-record-meta"><span class="mono">{source.publisher}</span><span class="mono">{new URL(source.url).hostname}</span></div>
+          <h3><a href={source.url} rel="noopener noreferrer">{source.title}<span aria-hidden="true"> ↗</span></a></h3>
+          <div class="evidence-scope">
+            <span class="mono">Scope &amp; limitation</span>
+            <p>{source.scope}</p>
           </div>
-          <small>Checked {date(s.checked)}</small>
+          <div class="evidence-record-foot">
+            <span>Record checked <time datetime={source.checked}>{date(source.checked)}</time></span>
+            <div class="evidence-used"><span class="mono">Used in</span>
+              {usedIn(id).length ? usedIn(id).map(item => <a href={item.href}>{item.title}</a>) : <span>Registry only</span>}
+            </div>
+          </div>
         </article>)}
       </section>)}
     </div>
   </div>
+
+  <section class="evidence-pathways">
+    <p class="tag">Continue the inquiry</p>
+    <h2>Research pathways</h2>
+    <p class="lead">Move between the molecular record, the formulation, and the questions studied in people.</p>
+    <div class="pathway-grid">
+      {chapters.map((chapter, index) => <a class="pathway-card" href={path(chapter.id)}>
+        <span class="mono">Chapter {String(index+1).padStart(2,'0')}</span>
+        <strong>{chapter.data.title}</strong>
+        <span class="pathway-arrow" aria-hidden="true">↗</span>
+      </a>)}
+      {atlases.map((entry, index) => <a class="pathway-card" href={entry.path}>
+        <span class="mono">Atlas {String(index+1).padStart(2,'0')}</span>
+        <strong>{entry.title}</strong>
+        <span class="pathway-arrow" aria-hidden="true">↗</span>
+      </a>)}
+    </div>
+  </section>
 </Base>
